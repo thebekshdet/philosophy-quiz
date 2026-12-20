@@ -1,0 +1,3781 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Философия — Поисковик ответов и Квиз (155 вопросов)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8f9fc;
+      --text: #111827;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --mark-bg: #fef08a;
+      --mark-text: #111827;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #19243d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #26334d;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.35);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.35);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --mark-bg: #eab308;
+      --mark-text: #0f172a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 11px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Search Panel */
+    .search-box-wrap {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .search-input-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 14px 44px 14px 44px;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #searchInput:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    #clearSearchBtn {
+      position: absolute;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #clearSearchBtn:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .search-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .chip {
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover {
+      border-style: solid;
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .result-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Question Cards */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .q-card:hover {
+      border-color: var(--primary);
+    }
+
+    .q-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge-num {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .badge-pdf {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .badge-open {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mini-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .mini-btn.starred {
+      color: #f59e0b;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    mark {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .answer-box {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-left: 4px solid var(--success);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .answer-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--success);
+      margin-bottom: 3px;
+    }
+
+    .answer-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .options-mini {
+      display: grid;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .opt-mini {
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: flex;
+      gap: 8px;
+    }
+
+    .opt-mini.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .opt-letter {
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .explain {
+      margin-top: 9px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty-state .big-emoji {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    /* Quiz Setup */
+    .setup-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .setup-section h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .count-display {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 8px;
+      margin: 6px 0 12px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .preset-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .toggle-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .toggle-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-tile .val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-tile .lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Active Quiz */
+    .quiz-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .hud-score {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-ok { color: var(--success); }
+    .hud-bad { color: var(--danger); }
+
+    .progress-track {
+      height: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-question-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 12px 0 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.14s ease;
+      line-height: 1.4;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt .key-hint {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--text);
+    }
+
+    .quiz-opt.correct .key-hint {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--text);
+    }
+
+    .quiz-opt.wrong .key-hint {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .quiz-feedback.bad {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .quiz-feedback-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .shortcut-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Results */
+    .result-hero {
+      text-align: center;
+      padding: 18px 10px 22px;
+    }
+
+    .score-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--primary) calc(var(--pct, 0) * 1%), var(--border) 0);
+      position: relative;
+    }
+
+    .score-ring-inner {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring-inner .pct {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-ring-inner .frac {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .mistakes-list {
+      margin-top: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .mistake-card {
+      border: 1px solid var(--danger-border);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    /* Flashcards */
+    .fc-wrap {
+      display: grid;
+      gap: 14px;
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+    }
+
+    .fc-card {
+      min-height: 260px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .fc-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .fc-card.flipped {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .fc-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .fc-body {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.45;
+      max-width: 680px;
+    }
+
+    .fc-sub {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    .fc-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Browse Toolbar */
+    .browse-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 680px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tab-btn {
+        font-size: 0.85rem;
+        padding: 10px 8px;
+      }
+      .fc-controls {
+        grid-template-columns: 1fr;
+      }
+      .stats-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .brand h1 {
+        font-size: 1.05rem;
+      }
+      .quiz-question-text {
+        font-size: 1.05rem;
+      }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      header, .tabs, .browse-toolbar, .q-actions, .toast, #tab-search, #tab-quiz, #tab-cards {
+        display: none !important;
+      }
+      #tab-all { display: block !important; }
+      .q-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 8px;
+        padding: 10px 12px;
+      }
+      .answer-box {
+        background: #f1f5f9;
+        border: 1px solid #94a3b8;
+        border-left: 3px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">Φ</div>
+        <div>
+          <h1>Философия: Поисковик &amp; Квиз</h1>
+          <p id="headerSub">155 вопросов из файла (47 с вариантами PDF + 108 открытых)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeBtn" type="button" title="Переключить тему">
+          <span id="themeIcon">🌙</span><span id="themeLabel">Тёмная</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="search" type="button">🔍 Поисковик</button>
+      <button class="tab-btn" data-tab="quiz" type="button">🎯 Квиз</button>
+      <button class="tab-btn" data-tab="cards" type="button">🗂 Карточки</button>
+      <button class="tab-btn" data-tab="all" type="button">📋 Все (155)</button>
+    </nav>
+
+    <!-- SEARCH TAB -->
+    <section id="tab-search" class="tab-panel active">
+      <div class="search-box-wrap">
+        <div class="search-input-row">
+          <span class="search-icon">🔎</span>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Введи любой кусок вопроса, слово или ответ..."
+            autocomplete="off"
+            autofocus
+          />
+          <button id="clearSearchBtn" type="button" title="Очистить">×</button>
+        </div>
+        <div class="search-meta-row">
+          <div class="pill-group" id="searchFilterPills">
+            <button class="pill active" data-filter="all" type="button">Все (155)</button>
+            <button class="pill" data-filter="mcq" type="button">С вариантами PDF (47)</button>
+            <button class="pill" data-filter="open" type="button">Открытые (108)</button>
+            <button class="pill" data-filter="starred" type="button">⭐ Избранные</button>
+          </div>
+          <div class="result-count" id="searchCount">Показано: 155</div>
+        </div>
+        <div class="quick-chips">
+          <span>Быстрый поиск:</span>
+          <button class="chip" data-q="кант" type="button">кант</button>
+          <button class="chip" data-q="сократ" type="button">сократ</button>
+          <button class="chip" data-q="аристотел" type="button">аристотель</button>
+          <button class="chip" data-q="платон" type="button">платон</button>
+          <button class="chip" data-q="буддизм" type="button">буддизм</button>
+          <button class="chip" data-q="варн" type="button">варны</button>
+          <button class="chip" data-q="диалект" type="button">диалектика</button>
+          <button class="chip" data-q="ислам" type="button">ислам</button>
+          <button class="chip" data-q="метод" type="button">методы</button>
+        </div>
+      </div>
+
+      <div id="searchResults" class="q-list"></div>
+    </section>
+
+    <!-- QUIZ TAB -->
+    <section id="tab-quiz" class="tab-panel">
+      <!-- Setup View -->
+      <div id="quizSetup" class="card">
+        <div class="stats-strip">
+          <div class="stat-tile">
+            <div class="val" id="statAttempts">0</div>
+            <div class="lbl">Попыток</div>
+          </div>
+          <div class="stat-tile">
+            <div class="val" id="statBest">—</div>
+            <div class="lbl">Лучший результат</div>
+          </div>
+          <div class="stat-tile">
+            <div class="val" id="statStarred">0</div>
+            <div class="lbl">В избранном ⭐</div>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-section">
+            <h3>
+              <span>Количество вопросов</span>
+              <span class="count-display"><span id="quizCountVal">20</span> шт.</span>
+            </h3>
+            <input id="quizCountSlider" type="range" min="10" max="50" step="1" value="20" />
+            <div class="preset-row" id="quizPresets">
+              <button class="preset-btn" data-n="10" type="button">10</button>
+              <button class="preset-btn" data-n="15" type="button">15</button>
+              <button class="preset-btn active" data-n="20" type="button">20</button>
+              <button class="preset-btn" data-n="25" type="button">25</button>
+              <button class="preset-btn" data-n="30" type="button">30</button>
+              <button class="preset-btn" data-n="40" type="button">40</button>
+              <button class="preset-btn" data-n="50" type="button">50</button>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <h3>Откуда брать вопросы</h3>
+            <div class="pill-group" id="quizSourcePills">
+              <button class="pill active" data-src="all" type="button">Все (155)</button>
+              <button class="pill" data-src="mcq" type="button">Только с вариантами PDF (47)</button>
+              <button class="pill" data-src="open" type="button">Только открытые (108)</button>
+              <button class="pill" data-src="starred" type="button">⭐ Избранные</button>
+            </div>
+            <p id="quizSourceHint" class="explain" style="margin-top:8px;">
+              Для открытых вопросов из PDF автоматически подобраны правдоподобные варианты ответа, чтобы можно было тренировать все 155 тем.
+            </p>
+          </div>
+
+          <div class="setup-section">
+            <h3>Настройки</h3>
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span>Перемешивать варианты ответа</span>
+                <input type="checkbox" id="optShuffle" checked />
+              </label>
+              <label class="toggle-row">
+                <span>Показывать ответ и пояснение сразу после клика</span>
+                <input type="checkbox" id="optInstant" checked />
+              </label>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="startQuizBtn" type="button">Начать квиз</button>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quizRun" class="card" style="display:none;">
+        <div class="quiz-hud">
+          <span id="quizProgressLabel">Вопрос 1 из 20</span>
+          <div class="hud-score">
+            <span class="hud-ok">✓ <span id="hudCorrect">0</span></span>
+            <span class="hud-bad">✗ <span id="hudWrong">0</span></span>
+            <button class="mini-btn" id="quizQuitBtn" type="button" title="Завершить">Завершить</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar" style="width:0%"></div>
+        </div>
+
+        <div class="q-card-top">
+          <div class="badges" id="quizBadges"></div>
+          <button class="mini-btn" id="quizStarBtn" type="button" title="В избранное">☆</button>
+        </div>
+
+        <div class="quiz-question-text" id="quizQuestionText"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <div class="quiz-feedback" id="quizFeedback">
+          <div class="quiz-feedback-title" id="quizFeedbackTitle"></div>
+          <div id="quizFeedbackText" style="font-size:0.9rem;"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <span class="shortcut-note">Клавиши: 1–5 — выбор, Enter / → — далее</span>
+          <button class="btn-primary" id="quizNextBtn" type="button" style="width:auto; padding:11px 22px; display:none;">Следующий вопрос →</button>
+        </div>
+      </div>
+
+      <!-- Quiz Result View -->
+      <div id="quizResult" class="card" style="display:none;">
+        <div class="result-hero">
+          <div class="score-ring" id="resultRing" style="--pct:0">
+            <div class="score-ring-inner">
+              <div class="pct" id="resultPct">0%</div>
+              <div class="frac" id="resultFrac">0 / 0</div>
+            </div>
+          </div>
+          <h2 id="resultGrade" style="font-size:1.35rem; margin-bottom:4px;"></h2>
+          <p id="resultSub" style="color:var(--text-muted); font-size:0.92rem;"></p>
+
+          <div class="result-actions">
+            <button class="btn-primary" id="retryWrongBtn" type="button" style="width:auto; padding:12px 22px; display:none;">Повторить ошибки</button>
+            <button class="btn-secondary" id="newQuizBtn" type="button">Новый квиз</button>
+          </div>
+        </div>
+
+        <div id="mistakesSection" style="display:none;">
+          <h3 style="font-size:1rem; margin-top:6px;">Разбор ошибок (<span id="mistakesCount">0</span>)</h3>
+          <div class="mistakes-list" id="mistakesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS TAB -->
+    <section id="tab-cards" class="tab-panel">
+      <div class="card fc-wrap">
+        <div class="search-meta-row" style="margin-top:0;">
+          <div class="pill-group" id="fcFilterPills">
+            <button class="pill active" data-src="all" type="button">Все</button>
+            <button class="pill" data-src="open" type="button">Открытые</button>
+            <button class="pill" data-src="mcq" type="button">С вариантами PDF</button>
+            <button class="pill" data-src="starred" type="button">⭐ Избранные</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="result-count" id="fcCounter">1 / 155</span>
+            <button class="icon-btn" id="fcShuffleBtn" type="button">🔀 Перемешать</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fcCard" role="button" tabindex="0">
+            <div class="fc-hint" id="fcHint">Вопрос — нажми, чтобы увидеть ответ</div>
+            <div class="fc-body" id="fcBody"></div>
+            <div class="fc-sub" id="fcSub"></div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn-secondary" id="fcPrevBtn" type="button">← Назад</button>
+          <button class="btn-secondary" id="fcStarBtn" type="button">☆ В избранное</button>
+          <button class="btn-primary" id="fcNextBtn" type="button" style="padding:12px 18px;">Дальше →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL QUESTIONS TAB -->
+    <section id="tab-all" class="tab-panel">
+      <div class="browse-toolbar">
+        <div class="pill-group" id="allFilterPills">
+          <button class="pill active" data-filter="all" type="button">Все (155)</button>
+          <button class="pill" data-filter="mcq" type="button">С вариантами PDF (47)</button>
+          <button class="pill" data-filter="open" type="button">Открытые (108)</button>
+          <button class="pill" data-filter="starred" type="button">⭐ Избранные</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="icon-btn" id="exportTxtBtn" type="button">⬇ Скачать TXT</button>
+          <button class="icon-btn" id="printBtn" type="button">🖨 Печать / PDF</button>
+        </div>
+      </div>
+      <div id="allList" class="q-list"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // ПОЛНАЯ БАЗА: 155 ВОПРОСОВ ИЗ PDF (1–154 + ненумерованный 20б)
+    // Поля:
+    //   n: номер из PDF
+    //   q: текст вопроса
+    //   opts: варианты ответа (для PDF MCQ — оригинальные a–e; для открытых — 5 вариантов для квиза)
+    //   ans: индекс правильного ответа в opts (0..4)
+    //   pdf: true если варианты a–e были в самом PDF
+    //   short: краткий точный ответ для поисковика и карточек (если отличается от opts[ans])
+    //   exp: пояснение
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        n: "1",
+        q: "Традиция приписывает введение термина «философия»",
+        opts: ["Пифагору", "Сократу", "Платону", "Аристотелю", "Фалесу"],
+        ans: 0,
+        pdf: false,
+        exp: "По преданию, древнегреческий философ и математик Пифагор (VI в. до н. э.) первым назвал себя не мудрецом, а «философом» — любящим мудрость."
+      },
+      {
+        n: "2",
+        q: "Укажите представителя утилитаристской этики",
+        opts: ["К. Маркс", "И. Кант", "И. Бентам", "З. Фрейд", "Ф. Бэкон"],
+        ans: 2,
+        pdf: true,
+        exp: "Иеремия Бентам — основоположник утилитаризма (принцип «наибольшего счастья для наибольшего числа людей»)."
+      },
+      {
+        n: "3",
+        q: "Эти вопросы по мнению И. Канта составляют суть философии. Какой из вопросов он не ставил?",
+        opts: ["Что такое справедливость?", "Что я могу знать?", "Что я должен делать?", "На что я могу надеяться?", "Что такое человек?"],
+        ans: 0,
+        pdf: false,
+        short: "Не ставил всё, кроме 4 вопросов: «Что я могу знать?», «Что я должен делать?», «На что я могу надеяться?», «Что такое человек?»",
+        exp: "В PDF варианты ответа опущены. Четыре знаменитых вопроса Канта: 1) Что я могу знать? (метафизика) 2) Что я должен делать? (мораль) 3) На что я могу надеяться? (религия) 4) Что такое человек? (антропология). Любой другой вариант — правильный."
+      },
+      {
+        n: "4",
+        q: "Отличие буддизма от других мировых религий состоит в том, что",
+        opts: [
+          "в буддизме отсутствует идея бога-творца, и понятие бессмертия души",
+          "буддизм — это экзистенциальная философия",
+          "философия буддизма в своей основе предполагает дуализм",
+          "количество последователей буддизма значительно превышает представителей других религий",
+          "буддизм отражает материалистическую тенденцию развития философской мысли"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "Классический буддизм не признаёт Бога-Творца и постоянной бессмертной души (учение об анатман)."
+      },
+      {
+        n: "5",
+        q: "Какой из каст древней Индии не существовало?",
+        opts: ["Самураи", "Брахманы", "Кшатрии", "Вайшьи", "Шудры"],
+        ans: 0,
+        pdf: false,
+        short: "В Древней Индии были 4 варны (касты): брахманы, кшатрии, вайшьи, шудры (+ неприкасаемые / далиты). Любой другой вариант не существовал.",
+        exp: "В PDF варианты не напечатаны. Реальные варны: брахманы (жрецы), кшатрии (воины), вайшьи (земледельцы/торговцы), шудры (слуги). Вне варн — неприкасаемые (чандалы)."
+      },
+      {
+        n: "6",
+        q: "Какой философской школы не было в Древней Индии?",
+        opts: ["йога", "джайнизм", "чарвака-локаята", "вайшешика", "самоведа"],
+        ans: 4,
+        pdf: true,
+        exp: "Самаведа — одна из четырёх священных Вед (сборник песнопений), а не философская школа."
+      },
+      {
+        n: "7",
+        q: "Ортодоксальные школы в древнеиндийской философии признают…",
+        opts: ["авторитет Вед", "материю единственной основой мира", "отрицание кармы и сансары", "принцип недеяния (у-вэй)", "верховенство закона (фа)"],
+        ans: 0,
+        pdf: false,
+        exp: "Ортодоксальные школы (астика: ньяя, вайшешика, санкхья, йога, миманса, веданта) признают авторитет Вед. Неортодоксальные (настика: буддизм, джайнизм, чарвака) — нет."
+      },
+      {
+        n: "8",
+        q: "Характерная черта древнеиндийского общества",
+        opts: [
+          "деление общества на варны",
+          "управление обществом путем государственного насилия, опирающегося на закон",
+          "свободомыслие",
+          "стремление достичь нирваны",
+          "освобождение от страданий"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "Общественное устройство Древней Индии базировалось на жёсткой варно-кастовой системе. Пункт b относится к китайскому легизму."
+      },
+      {
+        n: "9",
+        q: "Понятие индийской философии, обозначающее влияние совершенных действий на характер настоящего и последующего существования",
+        opts: ["Карма", "Сансара", "Нирвана", "Брахман", "Дхарма"],
+        ans: 0,
+        pdf: false,
+        exp: "Карма — всеобщий причинно-следственный закон деяния и воздаяния."
+      },
+      {
+        n: "10",
+        q: "В категориальном строе древнеиндийской философии отсутствует понятие",
+        opts: ["варна", "Нирвана", "брахман", "Карма", "атман"],
+        ans: 0,
+        pdf: true,
+        exp: "Варна — социальное сословие/каста, а не философская категория."
+      },
+      {
+        n: "11",
+        q: "К какому времени принадлежит примета «Человек-машина»?",
+        opts: ["XVIII век, эпоха Просвещения (Новое время)", "Античность", "Средневековье", "Эпоха Возрождения", "Конец XX века"],
+        ans: 0,
+        pdf: false,
+        exp: "Отсылает к трактату французского философа-материалиста Жюльена Офре де Ламетри «Человек-машина» (1747 г., эпоха Просвещения)."
+      },
+      {
+        n: "12",
+        q: "Закон сансары означает:",
+        opts: [
+          "круговорот рождений и смертей (переселение душ)",
+          "освобождение от страданий и угасание желаний",
+          "причинно-следственный закон поступков",
+          "следование долгу своей касты",
+          "слияние души с мировым разумом"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Сансара — бесконечное колесо перерождений (реинкарнаций), из которого освобождаются достижением мокши или нирваны."
+      },
+      {
+        n: "13",
+        q: "Укажите представителя деонтологической этики (теории долга)?",
+        opts: ["И. Кант", "И. Бентам", "Эпикур", "А. Шопенгауэр", "Ф. Ницше"],
+        ans: 0,
+        pdf: false,
+        exp: "Иммануил Кант — классик этики долга (деонтологии), сформулировавший категорический императив."
+      },
+      {
+        n: "14",
+        q: "«Сын Неба» — это:",
+        opts: [
+          "император (правитель) Древнего Китая",
+          "верховный жрец в Древней Индии",
+          "философ-отшельник в даосизме",
+          "идеальный правитель в учении Платона",
+          "верховный судья в Древнем Египте"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Тянь-цзы («Сын Неба») — титул китайского императора, получающего от Неба мандат на правление."
+      },
+      {
+        n: "15",
+        q: "Американский психолог Милтон Рокич делил все ценности на:",
+        opts: [
+          "терминальные (ценности-цели) и инструментальные (ценности-средства)",
+          "материальные и духовные",
+          "первичные и вторичные",
+          "абсолютные и относительные",
+          "личные и государственные"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Терминальные ценности — главные цели жизни (здоровье, любовь, мудрость), инструментальные — качества-средства их достижения (честность, ответственность)."
+      },
+      {
+        n: "16",
+        q: "Понятие «Ли» в древней китайской философии означает",
+        opts: [
+          "ритуал, этикет, церемония, правила поведения",
+          "человеколюбие, гуманность",
+          "путь природы, закон Вселенной",
+          "недеяние, естественность",
+          "сыновняя почтительность"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "В конфуцианстве «Ли» — установленный порядок, обряд, нормы этикета и поведения в обществе."
+      },
+      {
+        n: "17",
+        q: "Понятие «жень» в древнекитайской философии означает",
+        opts: [
+          "человеколюбие, гуманность",
+          "ритуал, этикет",
+          "высшую справедливость",
+          "путь (Дао)",
+          "строгий закон (фа)"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "«Жень» — центральная добродетель конфуцианства: гуманность, любовь к людям, выраженная в золотом правиле нравственности."
+      },
+      {
+        n: "18",
+        q: "Философ, олицетворяющий вершину античной философии:",
+        opts: ["Аристотель", "Фалес", "Эпикур", "Пифагор", "Демокрит"],
+        ans: 0,
+        pdf: false,
+        exp: "Аристотеля называют «вершиной античной философии», он систематизировал практически все знания своего времени и создал формальную логику."
+      },
+      {
+        n: "19",
+        q: "Кому принадлежит высказывание: «Человек — мера всех вещей»?",
+        opts: ["Протагору", "Сократу", "Платону", "Демокриту", "Эпикуру"],
+        ans: 0,
+        pdf: false,
+        exp: "Протагор из Абдер — крупнейший древнегреческий софист, выразивший принцип релятивизма."
+      },
+      {
+        n: "20",
+        q: "Кто автор изречения: «Платон мне друг, но истина дороже…»?",
+        opts: ["Аристотель", "Сократ", "Диоген", "Сенека", "Цицерон"],
+        ans: 0,
+        pdf: false,
+        exp: "Афоризм восходит к «Никомаховой этике» Аристотеля, где он спорит со своим учителем Платоном ради истины."
+      },
+      {
+        n: "20б",
+        q: "«Человек есть политическое животное», —",
+        opts: ["Аристотель", "Платон", "Томас Гоббс", "Никколо Макиавелли", "Жан-Жак Руссо"],
+        ans: 0,
+        pdf: false,
+        exp: "Вопрос в PDF напечатан без номера между 20 и 21. Формулировка Аристотеля из трактата «Политика» (zoon politikon — существо общественное/полисное)."
+      },
+      {
+        n: "21",
+        q: "Назовите автора крылатого выражения: «Человек, познай себя!»",
+        opts: ["Сократ", "Платон", "Аристотель", "Гераклит", "Эпикур"],
+        ans: 0,
+        pdf: false,
+        exp: "Изречение было начертано на храме Аполлона в Дельфах, но в истории философии его главным выразителем и девизом считается Сократ."
+      },
+      {
+        n: "22",
+        q: "Кто из древнегреческих философов сказал: «Я знаю, что ничего не знаю»?",
+        opts: ["Сократ", "Демокрит", "Зенон", "Парменид", "Пифагор"],
+        ans: 0,
+        pdf: false,
+        exp: "Знаменитое сократическое осознание границ собственного знания как начало пути к мудрости."
+      },
+      {
+        n: "23",
+        q: "Философией «сада» называют философию —",
+        opts: ["Эпикура (эпикуреизм)", "Платона (академизм)", "Зенона (стоицизм)", "Аристотеля (перипатетизм)", "Антисфена (кинизм)"],
+        ans: 0,
+        pdf: false,
+        exp: "Эпикур основал свою школу в собственном саду в Афинах («Сад Эпикура»)."
+      },
+      {
+        n: "24",
+        q: "«Этический рационализм», «моральная философия» — эти понятия относятся к философии",
+        opts: ["Сократа", "Фалеса", "Парменида", "Демокрита", "Эпикура"],
+        ans: 0,
+        pdf: false,
+        exp: "Сократ считал, что добродетель есть знание (кто знает, что такое добро, не будет делать зла) и совершил этический поворот в античной философии."
+      },
+      {
+        n: "25",
+        q: "Какой философ античности не написал ни одного философского труда?",
+        opts: ["Сократ", "Аристотель", "Платон", "Эпикур", "Сенека"],
+        ans: 0,
+        pdf: false,
+        exp: "Сократ предпочитал живой диалог (майевтику); его идеи дошли до нас благодаря ученикам — Платону и Ксенофонту."
+      },
+      {
+        n: "26",
+        q: "Основные представители классического периода Античной философии",
+        opts: [
+          "Сократ, Платон, Аристотель",
+          "Фалес, Анаксимандр, Анаксимен",
+          "Эпикур, Зенон, Сенека",
+          "Парменид, Зенон, Мелисс",
+          "Пифагор, Гераклит, Демокрит"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Классический период (V–IV вв. до н. э.) представлен прежде всего триадой Сократ — Платон — Аристотель."
+      },
+      {
+        n: "27",
+        q: "Первая Греческая школа материалистов:",
+        opts: ["Милетская школа", "Элейская школа", "Пифагорейский союз", "Стоицизм", "Неоплатонизм"],
+        ans: 0,
+        pdf: false,
+        exp: "Милетская школа (Фалес, Анаксимандр, Анаксимен) первой стала искать природное материальное первоначало мира (воду, апейрон, воздух)."
+      },
+      {
+        n: "28",
+        q: "Представитель Милетской школы",
+        opts: ["Платон", "Сократ", "Эпикур", "Зенон", "Анаксимен"],
+        ans: 4,
+        pdf: true,
+        exp: "Анаксимен — ученик Анаксимандра, считал первоначалом всего сущего воздух."
+      },
+      {
+        n: "29",
+        q: "Этого философа считают первым философом Запада?",
+        opts: ["Фалес", "Аристотель", "Парменид", "Платон", "Пифагор"],
+        ans: 0,
+        pdf: true,
+        exp: "Фалес Милетский (ок. 625–547 гг. до н. э.) — основатель Милетской школы и традиционно первый философ Запада."
+      },
+      {
+        n: "30",
+        q: "Его философская школа называлась «Ликей»",
+        opts: ["Аристотель", "Платон", "Сократ", "Эпикур", "Пифагор"],
+        ans: 0,
+        pdf: false,
+        exp: "Ликей (Лицей) основан Аристотелем в Афинах в 335 г. до н. э. (школа перипатетиков)."
+      },
+      {
+        n: "31",
+        q: "Назовите древнегреческого философа, развивавшего атомистическое учение:",
+        opts: ["Демокрит", "Гераклит", "Парменид", "Сократ", "Пифагор"],
+        ans: 0,
+        pdf: false,
+        exp: "Демокрит (вместе с учителем Левкиппом) учил, что мир состоит из неделимых частиц — атомов — и пустоты."
+      },
+      {
+        n: "32",
+        q: "Платон создал школу под названием",
+        opts: ["Академия", "Ликей", "Сад", "Стоя", "Киносарг"],
+        ans: 0,
+        pdf: false,
+        exp: "Платоновская Академия была основана около 387 г. до н. э. в роще героя Академа близ Афин."
+      },
+      {
+        n: "33",
+        q: "Они впервые обратились в античной философии к проблеме человека",
+        opts: ["Софисты", "Милетцы", "Элеаты", "Пифагорейцы", "Атомисты"],
+        ans: 0,
+        pdf: false,
+        exp: "Софисты (Протагор, Горгий и др.) совершили поворот от исследования природы (натурфилософии) к проблеме человека, морали и общества; затем эту линию углубил Сократ."
+      },
+      {
+        n: "34",
+        q: "Термин «креационизм» переводится с латинского как",
+        opts: ["сотворение, создание", "развитие, рост", "познание, знание", "вера, доверие", "предопределение"],
+        ans: 0,
+        pdf: false,
+        exp: "От лат. creatio — «творение», «создание»."
+      },
+      {
+        n: "35",
+        q: "К проблемам биоэтики можно отнести",
+        opts: [
+          "все перечисленные проблемы можно отнести",
+          "эвтаназия",
+          "пересадка органов",
+          "генная инженерия",
+          "смена биологического пола"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "Биоэтика изучает нравственные проблемы современной медицины и биологии — все указанные пункты входят в её предмет."
+      },
+      {
+        n: "36",
+        q: "Безмятежность, невозмутимость духа, спокойное созерцание вечной истины в Древней Греции считалось",
+        opts: [
+          "Высшей ценностью, идеалом свободного человека",
+          "Основанием для порицания",
+          "Бесполезной тратой времени",
+          "Главным недостатком философии",
+          "Признаком беспечности"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "Атараксия (невозмутимость духа) — важнейший идеал античной этики, особенно в эпикуреизме, стоицизме и скептицизме."
+      },
+      {
+        n: "37",
+        q: "Одним из этапов развития средневековой философии является",
+        opts: ["патристика и схоластика", "натурфилософия", "эллинизм", "экзистенциализм", "прагматизм"],
+        ans: 0,
+        pdf: false,
+        short: "Патристика (II–VIII вв.) и схоластика (IX–XV вв.) — также выделяют апологетику.",
+        exp: "Основные этапы средневековой христианской философии: патристика (учение «отцов церкви») и схоластика (школьная философия, вершина — Фома Аквинский)."
+      },
+      {
+        n: "38",
+        q: "Как в средневековой философии называлось отклонение от религиозных догматов?",
+        opts: ["ересь", "догма", "аскеза", "теодицея", "схоластика"],
+        ans: 0,
+        pdf: false,
+        exp: "Ересь — учение или мнение, противоречащее официально признанным догматам церкви."
+      },
+      {
+        n: "39",
+        q: "В эпоху Возрождения основу реформационной теории составляла",
+        opts: ["материализм", "критика церкви", "научно-техническая революция", "искусство", "мифология"],
+        ans: 1,
+        pdf: true,
+        exp: "Реформация (М. Лютер, Ж. Кальвин и др.) была направлена на критику злоупотреблений и авторитета католической церкви."
+      },
+      {
+        n: "40",
+        q: "Выдающийся философ эпохи Возрождения, обвиненный за свое свободомыслие в ереси и сожженный на костре церковной инквизиции:",
+        opts: ["Джордано Бруно", "Николай Кузанский", "Эразм Роттердамский", "Леонардо да Винчи", "Мишель Монтень"],
+        ans: 0,
+        pdf: false,
+        exp: "Джордано Бруно отстаивал гелиоцентризм и идею бесконечности Вселенной; сожжён инквизицией в Риме в 1600 году."
+      },
+      {
+        n: "41",
+        q: "Вопросы философии политики в период Возрождения разрабатывались (кем)",
+        opts: ["Никколо Макиавелли", "Фома Аквинский", "Августин Блаженный", "Джордано Бруно", "Рене Декарт"],
+        ans: 0,
+        pdf: false,
+        exp: "Н. Макиавелли («Государь») отделил политику от морали и религии. Также политические утопии писали Т. Мор и Т. Кампанелла."
+      },
+      {
+        n: "42",
+        q: "В каком значении использовал Аристотель слово «метафизика»?",
+        opts: [
+          "«то, что после физики» — учение о первых причинах и началах бытия",
+          "учение о формах правильного мышления",
+          "метод познания через опыт",
+          "искусство ведения спора",
+          "учение о государственном устройстве"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Сам Аристотель называл эту область «первой философией». Слово «метафизика» («после физики») появилось при систематизации его книг Андроником Родосским."
+      },
+      {
+        n: "43",
+        q: "Свободу этот философ понимал как «осознанную необходимость»",
+        opts: ["Бенедикт Спиноза", "Иммануил Кант", "Жан-Поль Сартр", "Томас Гоббс", "Джон Локк"],
+        ans: 0,
+        pdf: false,
+        exp: "Идея впервые сформулирована Б. Спинозой; позднее её активно развивали Г. Гегель и Ф. Энгельс."
+      },
+      {
+        n: "44",
+        q: "«Бессознательное» в современной философии — это",
+        opts: [
+          "совокупность психических процессов и состояний, не осознаваемых человеком",
+          "потеря памяти после травмы",
+          "логическая ошибка в рассуждении",
+          "высшая форма рационального мышления",
+          "отказ от моральных норм"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Понятие широко разработано в психоанализе З. Фрейда (инстинкты, вытесненные желания, автоматизмы) и аналитической психологии К. Г. Юнга."
+      },
+      {
+        n: "45",
+        q: "Термин, предложенный М. Кастельсом",
+        opts: [
+          "«информациональное общество» («сетевое общество»)",
+          "«ноосфера»",
+          "«столкновение цивилизаций»",
+          "«конец истории»",
+          "«одномерный человек»"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Мануэль Кастельс описал современную эпоху через понятия «информациональное общество» и «сетевое общество»."
+      },
+      {
+        n: "46",
+        q: "Ж.-П. Сартр говорил, что",
+        opts: [
+          "человек-великое чудо",
+          "человек политическое животное",
+          "человек-ошибка природы",
+          "человек обречен на свободу",
+          "человек-подобие Бога"
+        ],
+        ans: 3,
+        pdf: true,
+        exp: "Знаменитый тезис экзистенциализма Сартра: человек сам выбирает себя и несёт полную ответственность за свой выбор."
+      },
+      {
+        n: "47",
+        q: "Выделите название одной из апорий Зенона",
+        opts: ["падающая звезда", "сцилла и харибда", "Ахиллес и черепаха", "вера и правда", "судьба и смысл"],
+        ans: 2,
+        pdf: true,
+        exp: "Знаменитые апории Зенона Элейского против движения: «Ахиллес и черепаха», «Дихотомия», «Стрела», «Стадий»."
+      },
+      {
+        n: "48",
+        q: "Самосознание можно определить как",
+        opts: [
+          "осознание человеком самого себя, своих действий, мыслей, чувств и места в мире",
+          "автоматическую реакцию на раздражитель",
+          "совокупность врождённых инстинктов",
+          "способность запоминать факты",
+          "подчинение внешним нормам"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Самосознание включает рефлексию, самооценку и выделение собственного «Я» из окружающего мира."
+      },
+      {
+        n: "49",
+        q: "К проявлению «бессознательного» в человеческой психике относится:",
+        opts: ["воспоминания", "фантазии", "умозаключения", "рассуждения", "автоматизмы"],
+        ans: 4,
+        pdf: true,
+        exp: "Автоматизмы (привычные действия без сознательного контроля), а также сновидения, оговорки и инстинкты относятся к сфере бессознательного."
+      },
+      {
+        n: "50",
+        q: "Какой метод познания относится к эмпирическим?",
+        opts: [
+          "наблюдение, эксперимент, измерение, описание",
+          "абстрагирование",
+          "идеализация",
+          "аксиоматизация",
+          "формализация"
+        ],
+        ans: 0,
+        pdf: false,
+        short: "Наблюдение, эксперимент, измерение, описание, сравнение.",
+        exp: "Эмпирический уровень познания опирается на опыт и органы чувств (наблюдение, эксперимент, измерение, описание)."
+      },
+      {
+        n: "51",
+        q: "Что не относится к формам рационального познания?",
+        opts: ["Воля", "Понятие", "Суждение", "Индуктивное умозаключение", "Дедуктивное умозаключение"],
+        ans: 0,
+        pdf: true,
+        exp: "Формы рационального познания: понятие, суждение и умозаключение. Воля — не форма познания."
+      },
+      {
+        n: "52",
+        q: "Форма абстрактно-логического познания",
+        opts: ["Постижение", "Представление", "Откровение", "Восприятие", "Умозаключение"],
+        ans: 4,
+        pdf: true,
+        exp: "Восприятие и представление — формы чувственного познания; умозаключение — форма рационального (абстрактно-логического) познания."
+      },
+      {
+        n: "53",
+        q: "Какой метод познания относится к теоретическим?",
+        opts: ["измерение", "наблюдение", "эксперимент", "описание", "синтез"],
+        ans: 4,
+        pdf: true,
+        exp: "Измерение, наблюдение, эксперимент и описание — эмпирические методы; синтез (как и анализ, дедукция, индукция, абстрагирование) — теоретический."
+      },
+      {
+        n: "54",
+        q: "Источником познания является разум. В какой гносеологической концепции относится данное суждение?",
+        opts: ["рационализм", "сенсуализм", "эмпиризм", "агностицизм", "иррационализм"],
+        ans: 0,
+        pdf: false,
+        exp: "Рационализм (от лат. ratio — разум) считает разум главным источником достоверного знания."
+      },
+      {
+        n: "55",
+        q: "Лучшей формой государства Платон считал",
+        opts: ["аристократию (правление философов)", "демократию", "олигархию", "тимократию", "тиранию"],
+        ans: 0,
+        pdf: false,
+        exp: "В диалоге «Государство» Платон называл идеальным правление лучших — мудрецов-философов (аристократию духа)."
+      },
+      {
+        n: "56",
+        q: "Какой метод познания нельзя отнести к общим методам",
+        opts: ["анализ", "синтез", "индукция", "дедукция", "моделирование"],
+        ans: 4,
+        pdf: true,
+        exp: "В классификации данного теста анализ, синтез, индукция и дедукция выступают как универсальные общелогические методы, а моделирование выделяют отдельно как теоретический/специальный общенаучный метод."
+      },
+      {
+        n: "57",
+        q: "И чувственное, и рациональное познание…",
+        opts: [
+          "формирует знания и представления о предмете",
+          "дает наглядный образ предмета",
+          "использует логические умозаключения",
+          "нарушает целостность представления о мире",
+          "искажает действительность"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "Обе ступени работают совместно на формирование знания; b относится только к чувственному, c — только к рациональному."
+      },
+      {
+        n: "58",
+        q: "К западной философии 19–20 вв. не относится эта школа",
+        opts: ["скептицизм", "экзистенциализм", "прагматизм", "структурализм", "философия жизни"],
+        ans: 0,
+        pdf: true,
+        exp: "Скептицизм возник в античности (IV в. до н. э., Пиррон), тогда как остальные — направления XIX–XX вв."
+      },
+      {
+        n: "59",
+        q: "Понятия «мораль» и «нравственность»",
+        opts: [
+          "нетождественные понятия",
+          "мораль шире нравственности",
+          "нравственность шире морали",
+          "тождественные понятия",
+          "мораль связана с внешним регулятором"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "В философской традиции (со времён Гегеля) эти понятия различают (нетождественны): мораль — общие нормы и должное, нравственность — реальное воплощение этих норм в поведении и обычаях. (В учебниках также иногда отмечают, что мораль выступает как внешний регулятор, а нравственность — внутренний.)"
+      },
+      {
+        n: "60",
+        q: "Кто является основателем рационализма как философского направления?",
+        opts: ["Рене Декарт", "Фрэнсис Бэкон", "Джон Локк", "Дэвид Юм", "Томас Гоббс"],
+        ans: 0,
+        pdf: false,
+        exp: "Р. Декарт провозгласил «Cogito, ergo sum» («Я мыслю, следовательно, существую») и ввёл принцип методического сомнения."
+      },
+      {
+        n: "61",
+        q: "Широкое использование внеэкономического принуждения было характерно для общества",
+        opts: ["индустриального", "постиндустриального", "сетевого", "открытого", "традиционного"],
+        ans: 4,
+        pdf: true,
+        exp: "В традиционном (аграрном, рабовладельческом, феодальном) обществе труд часто обеспечивался личной зависимостью и принуждением."
+      },
+      {
+        n: "62",
+        q: "Что такое сенсуализм?",
+        opts: [
+          "направление, считающее ощущения и восприятия главным источником познания",
+          "вера в непознаваемость мира",
+          "учение о двух субстанциях",
+          "направление, считающее разум единственным источником знания",
+          "отрицание общепринятых норм"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "От лат. sensus — чувство, ощущение. Девиз: «Нет ничего в уме, чего не было бы прежде в ощущениях»."
+      },
+      {
+        n: "63",
+        q: "Какая истина в научном познании является идеалом, целью?",
+        opts: ["абсолютная истина", "относительная истина", "субъективная истина", "обыденная истина", "конвенциональная истина"],
+        ans: 0,
+        pdf: false,
+        exp: "Наука движется через относительные истины, стремясь как к идеалу к абсолютной — полной, исчерпывающей и точной истине."
+      },
+      {
+        n: "64",
+        q: "Какую из нижеперечисленных форм общественного сознания изучает этика?",
+        opts: ["мораль (нравственность)", "искусство", "религия", "право", "наука"],
+        ans: 0,
+        pdf: false,
+        exp: "Этика — философская наука о морали и нравственности."
+      },
+      {
+        n: "65",
+        q: "Жизненное кредо Сократа",
+        opts: ["цель оправдывает средства", "знай меру", "век живи, век учись", "знание-сила", "познай самого себя"],
+        ans: 4,
+        pdf: true,
+        exp: "«Познай самого себя» — главный принцип философии Сократа."
+      },
+      {
+        n: "66",
+        q: "Философ, приговоренный Афинским судом к смерти",
+        opts: ["Сократ", "Платон", "Аристотель", "Демокрит", "Пифагор"],
+        ans: 0,
+        pdf: false,
+        exp: "В 399 г. до н. э. Сократ был обвинён в «развращении молодёжи» и неуважении к богам, приговорён к смерти и выпил чашу с ядом (цикутой)."
+      },
+      {
+        n: "67",
+        q: "Выберите наиболее точное понимание научной революции:",
+        opts: [
+          "появление новых теорий",
+          "появление новых методов и средств научного исследования",
+          "появление новых гипотез",
+          "появление новых методов прогнозирования",
+          "перестройка исследовательских стратегий, задаваемых (основаниями науки)"
+        ],
+        ans: 4,
+        pdf: true,
+        exp: "По В. С. Стёпину, научная революция — это перестройка оснований науки (картины мира, идеалов, норм и философских принципов), меняющая исследовательские стратегии."
+      },
+      {
+        n: "68",
+        q: "Что может охарактеризовать метод научного исследования — синтез?",
+        opts: [
+          "соединение выделенных частей предмета в единое целое",
+          "мысленное расчленение предмета на части",
+          "переход от частных фактов к общему выводу",
+          "замена объекта его упрощённым аналогом",
+          "целенаправленное восприятие без вмешательства"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Синтез — метод, противоположный анализу: объединение элементов в целостную систему."
+      },
+      {
+        n: "69",
+        q: "Впервые термин «эстетика» ввел в оборот",
+        opts: ["Александр Готлиб Баумгартен", "Иммануил Кант", "Георг Гегель", "Аристотель", "Фридрих Шиллер"],
+        ans: 0,
+        pdf: false,
+        exp: "Немецкий философ А. Г. Баумгартен ввёл термин «эстетика» в 1735 г. (и выпустил труд «Эстетика» в 1750 г.)."
+      },
+      {
+        n: "70",
+        q: "Готовность бескорыстно действовать на пользу другим",
+        opts: ["альтруизм", "эгоизм", "гедонизм", "аскетизм", "конформизм"],
+        ans: 0,
+        pdf: false,
+        exp: "Альтруизм (термин О. Конта) — бескорыстная забота о благе других людей, противоположность эгоизму."
+      },
+      {
+        n: "71",
+        q: "Как называется достоверно зафиксированное знание?",
+        opts: ["факт", "гипотеза", "домысел", "миф", "вера"],
+        ans: 0,
+        pdf: false,
+        exp: "Факт (научный факт) — достоверное, проверенное и зафиксированное знание о явлении или событии."
+      },
+      {
+        n: "72",
+        q: "Определите критерии личности",
+        opts: [
+          "моральные и этические качества",
+          "интересы и потребности личности",
+          "заработок",
+          "здоровая психика",
+          "образование"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "Личность определяется прежде всего как социально-нравственное качество человека — её моральные и этические качества, ответственность и система ценностей."
+      },
+      {
+        n: "73",
+        q: "Выделите основные экзистенциальные проблемы",
+        opts: [
+          "смысл жизни, свобода, выбор, ответственность, смерть, одиночество",
+          "законы движения планет и гравитации",
+          "принципы рыночного ценообразования",
+          "строение атома и молекул",
+          "правила формальной логики"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Экзистенциализм изучает уникальное человеческое существование: свободу, ответственность, смысл жизни, страх, смерть, одиночество, любовь."
+      },
+      {
+        n: "74",
+        q: "Укажите культурные универсалии",
+        opts: [
+          "все являются культурными универсалиями",
+          "спорт",
+          "образование",
+          "язык",
+          "институт семьи и брака"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "Культурные универсалии — нормы, ценности и институты, встречающиеся во всех культурах (язык, семья, обучение, игры/спорт и др.)."
+      },
+      {
+        n: "75",
+        q: "Укажите фундаментальную характеристику общества как системы. Общество — это…",
+        opts: [
+          "самодостаточная система",
+          "система индивидов",
+          "закрытая система",
+          "саморазвивающаяся система",
+          "независимая система"
+        ],
+        ans: 3,
+        pdf: true,
+        exp: "Классическое академическое определение: общество — это сложная динамическая саморазвивающаяся система (способная меняться за счёт внутренней активности людей)."
+      },
+      {
+        n: "76",
+        q: "Характерная черта традиционного общества",
+        opts: [
+          "господство традиций, аграрная экономика и низкая социальная мобильность",
+          "преобладание сферы услуг и IT",
+          "высокая социальная мобильность и урбанизация",
+          "главенство научных инноваций над обычаями",
+          "индивидуализм и массовое промышленное производство"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Традиционное (аграрное) общество опирается на сельское хозяйство, обычаи, религию, коллективизм и сословную закреплённость."
+      },
+      {
+        n: "77",
+        q: "Автор концепции постиндустриального общества",
+        opts: ["Дэниел Белл", "Карл Маркс", "Макс Вебер", "Освальд Шпенглер", "Жан-Поль Сартр"],
+        ans: 0,
+        pdf: false,
+        exp: "Американский социолог Д. Белл в книге «Грядущее постиндустриальное общество» (1973)."
+      },
+      {
+        n: "78",
+        q: "Что является регулятором общественных отношений?",
+        opts: ["природа", "инстинкты", "традиции", "нет регулятора", "культура"],
+        ans: 4,
+        pdf: true,
+        exp: "В широком смысле главным регулятором общественных отношений выступает культура (она включает традиции, обычаи, мораль, право, ценности). В узком смысле регуляторами являются и традиции как часть культуры."
+      },
+      {
+        n: "79",
+        q: "Какой мыслитель провел обстоятельный анализ шаманизма?",
+        opts: ["И. Алтынсарин", "Хайдар Дулати", "Шакарим", "Юсуф Баласагун", "Ч. Валиханов"],
+        ans: 4,
+        pdf: true,
+        exp: "Чокан (Шокан) Валиханов написал знаменитую работу «Следы шаманства у киргизов»."
+      },
+      {
+        n: "80",
+        q: "В традиционном обществе главным является",
+        opts: [
+          "государство",
+          "социальный прогресс",
+          "развитие инфраструктуры",
+          "система жизнеобеспечения",
+          "воспроизведение культуры"
+        ],
+        ans: 4,
+        pdf: true,
+        exp: "Традиционное общество ориентировано на сохранение и передачу (воспроизведение) неизменных культурных образцов и традиций от поколения к поколению."
+      },
+      {
+        n: "81",
+        q: "Философия истории — это …",
+        opts: [
+          "раздел философии, изучающий смысл, закономерности и направленность исторического процесса",
+          "сборник дат и биографий правителей",
+          "наука о раскопках и материальных артефактах",
+          "учение о методах логического доказательства",
+          "изучение строения Вселенной"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Философия истории (историософия) анализирует движущие силы, смысл, прогресс и этапы развития человечества."
+      },
+      {
+        n: "82",
+        q: "Знание — основной фактор производства в",
+        opts: [
+          "традиционном обществе",
+          "постиндустриальном обществе",
+          "закрытом обществе",
+          "феодальном обществе",
+          "рабовладельческом обществе"
+        ],
+        ans: 1,
+        pdf: true,
+        exp: "В постиндустриальном (информационном) обществе главным ресурсом и фактором производства становятся знания и информация."
+      },
+      {
+        n: "83",
+        q: "Чувственное познание — это познание",
+        opts: ["опосредованное", "теоретическое", "непосредственное", "полное", "рациональное"],
+        ans: 2,
+        pdf: true,
+        exp: "Чувственное познание (ощущение, восприятие, представление) происходит непосредственно через органы чувств."
+      },
+      {
+        n: "84",
+        q: "Укажите главный и неотъемлемый атрибут любой религии?",
+        opts: ["бог", "молитвы", "святость", "форма", "вера"],
+        ans: 4,
+        pdf: true,
+        exp: "Вера (в сверхъестественное) присуща абсолютно любой религии, даже нетеистическим (например, классическому буддизму, где нет бога-творца)."
+      },
+      {
+        n: "85",
+        q: "В каком обществе практически отсутствует социальная мобильность?",
+        opts: [
+          "в традиционном (кастовом / закрытом) обществе",
+          "в индустриальном обществе",
+          "в постиндустриальном обществе",
+          "в информационном обществе",
+          "в открытом демократическом обществе"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "В закрытом, кастовом и традиционном обществе социальный статус передаётся по наследству."
+      },
+      {
+        n: "86",
+        q: "Кто является автором работы «Роль труда в процессе превращения обезьяны в человека»?",
+        opts: ["Фридрих Энгельс", "Карл Маркс", "Чарльз Дарвин", "Георг Гегель", "Зигмунд Фрейд"],
+        ans: 0,
+        pdf: false,
+        exp: "Ф. Энгельс обосновал ключевую роль трудовой деятельности в антропосоциогенезе (разделе «Диалектики природы»)."
+      },
+      {
+        n: "87",
+        q: "Философское учение, которое принимает за основу всего существующего одно начало",
+        opts: ["монизм", "дуализм", "плюрализм", "агностицизм", "релятивизм"],
+        ans: 0,
+        pdf: false,
+        exp: "Монизм бывает материалистическим (единое начало — материя) и идеалистическим (дух/идея)."
+      },
+      {
+        n: "88",
+        q: "Пространство и время суть — это",
+        opts: [
+          "всеобщие формы существования материи",
+          "случайные ошибки восприятия",
+          "продукты человеческого договора",
+          "характеристики только живых организмов",
+          "вторичные качества предметов"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Пространство выражает протяжённость и сосуществование тел, время — длительность и последовательность смен состояний материи."
+      },
+      {
+        n: "89",
+        q: "Выделите понятие, с которым в рамках классической философии часто отождествлялась категория «развитие»",
+        opts: ["связь состояний", "регресс", "самоорганизация", "постоянность", "прогресс"],
+        ans: 4,
+        pdf: true,
+        exp: "Классическая философия (Просвещение, Гегель и др.) часто понимала развитие прежде всего как восходящее движение — прогресс."
+      },
+      {
+        n: "90",
+        q: "К какой философской проблеме можно отнести вопрос об отношении материи и сознания?",
+        opts: [
+          "к основному вопросу философии",
+          "к проблеме биоэтики",
+          "к эстетической проблеме",
+          "к социальной утопии",
+          "к методологии истории"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Основной вопрос философии имеет две стороны: что первично (материя или сознание) и познаваем ли мир."
+      },
+      {
+        n: "91",
+        q: "Понятие императив означает",
+        opts: [
+          "требование, приказ, безусловное повеление (закон)",
+          "дружеский совет",
+          "научное предположение",
+          "сомнение в истине",
+          "художественный образ"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "От лат. imperativus — повелительный. У И. Канта категорический императив — безусловный нравственный закон."
+      },
+      {
+        n: "92",
+        q: "Какой пары категорий не существует в диалектике?",
+        opts: [
+          "Точность и неточность",
+          "Причина и следствие",
+          "Сущность и явление",
+          "Необходимость и случайность",
+          "Возможность и действительность"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "Причина/следствие, сущность/явление, необходимость/случайность, возможность/действительность — классические парные категории диалектики."
+      },
+      {
+        n: "93",
+        q: "В логике движение мысли от общего к частному называется",
+        opts: ["дедукция", "индукция", "аналогия", "синтез", "эксперимент"],
+        ans: 0,
+        pdf: false,
+        exp: "Дедукция — вывод частного из общего. Обратное движение (от частного к общему) — индукция."
+      },
+      {
+        n: "94",
+        q: "Теорию катарсиса (очищения) мы встречаем у",
+        opts: ["Аристотеля", "Сократа", "Ф. Бэкона", "Р. Декарта", "И. Канта"],
+        ans: 0,
+        pdf: false,
+        exp: "В «Поэтике» Аристотель объяснил катарсис как эмоциональное и нравственное очищение зрителя через сострадание и страх при просмотре трагедии."
+      },
+      {
+        n: "95",
+        q: "Чем научная теория отличается от гипотезы?",
+        opts: [
+          "доказанностью и подтверждённостью практикой (фактами)",
+          "полным отсутствием формул",
+          "невозможностью проверки опытом",
+          "опорой только на веру",
+          "тем, что теория не может меняться"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Гипотеза — научно обоснованное предположение; после подтверждения фактами и практикой она становится научной теорией."
+      },
+      {
+        n: "96",
+        q: "Социальное качество индивида, мера его самостоятельности",
+        opts: ["личность", "человек", "субъект", "гений", "индивидуальность"],
+        ans: 0,
+        pdf: true,
+        exp: "Личность — человек как носитель социально значимых качеств, самостоятельности и ответственности."
+      },
+      {
+        n: "97",
+        q: "Какого общества не существовало",
+        opts: ["информационное", "сетевое", "индустриальное", "постиндустриальное", "постинформационное"],
+        ans: 4,
+        pdf: true,
+        exp: "Все первые четыре концепции реально используются в философии и социологии; термина «постинформационное общество» как устоявшейся стадии нет."
+      },
+      {
+        n: "98",
+        q: "Кого можно считать первым философом науки. Он создал формальную логику — инструмент рационального научного рассуждения",
+        opts: ["Аристотель", "Фалес", "Платон", "Демокрит", "Пифагор"],
+        ans: 0,
+        pdf: false,
+        exp: "Трактаты Аристотеля по логике («Органон») заложили основы формальной логики и научной классификации."
+      },
+      {
+        n: "99",
+        q: "Философское учение, основанное на признании двух начал (субстанций)",
+        opts: ["дуализм", "монизм", "плюрализм", "солипсизм", "фатализм"],
+        ans: 0,
+        pdf: false,
+        exp: "Дуализм (например, у Р. Декарта) признаёт равноправное существование двух независимых субстанций: материальной (протяжённой) и духовной (мыслящей)."
+      },
+      {
+        n: "100",
+        q: "Укажите высшую форму движения материи",
+        opts: ["социальная форма", "механическая форма", "физическая форма", "химическая форма", "биологическая форма"],
+        ans: 0,
+        pdf: false,
+        exp: "По классификации Ф. Энгельса 5 форм движения материи идут от низшей к высшей: механическая → физическая → химическая → биологическая → социальная."
+      },
+      {
+        n: "101",
+        q: "Кто является родоначальником эмпиризма в философии Нового времени?",
+        opts: ["Фрэнсис Бэкон", "Рене Декарт", "Бенедикт Спиноза", "Готфрид Лейбниц", "Иммануил Кант"],
+        ans: 0,
+        pdf: false,
+        exp: "Ф. Бэкон («Знание — сила») заложил основы эмпиризма и индуктивного метода познания."
+      },
+      {
+        n: "102",
+        q: "Индустрия 4.0. Так называют…",
+        opts: [
+          "четвёртую промышленную революцию (цифровизация, ИИ, IoT, автоматизация)",
+          "эпоху появления парового двигателя",
+          "эпоху перехода к земледелию",
+          "первое разделение труда в древности",
+          "античный рабовладельческий способ производства"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Индустрия 4.0 — внедрение киберфизических систем, искусственного интеллекта, интернета вещей, робототехники и больших данных в производство."
+      },
+      {
+        n: "103",
+        q: "Диалектика — это философское учение о",
+        opts: [
+          "развитии и всеобщей связи явлений",
+          "неизменности и вечном покое мира",
+          "непознаваемости природы",
+          "искусстве создания скульптур",
+          "строении нервной системы"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Диалектика рассматривает мир в постоянном движении, изменении, взаимосвязи и борьбе противоположностей."
+      },
+      {
+        n: "104",
+        q: "Как называется наука, изучающая закономерности прогнозирования будущего человечества",
+        opts: ["футурология", "археология", "онтология", "эпистемология", "аксиология"],
+        ans: 0,
+        pdf: false,
+        exp: "От лат. futurum — будущее и греч. logos — учение."
+      },
+      {
+        n: "105",
+        q: "Кто впервые понятие «бытие» в Античной философии исследовал",
+        opts: ["Парменид", "Фалес", "Эпикур", "Сократ", "Диоген"],
+        ans: 0,
+        pdf: false,
+        exp: "Парменид Элейский впервые сделал «бытие» центральной философской категорией («Бытие есть, небытия нет»)."
+      },
+      {
+        n: "106",
+        q: "Гносеологическая позиция, считающее чувственные ощущения единственно достоверным источником познания",
+        opts: ["сенсуализм", "рационализм", "агностицизм", "догматизм", "схоластика"],
+        ans: 0,
+        pdf: false,
+        exp: "Сенсуализм абсолютизирует роль чувственных ощущений в познании (крайняя форма эмпиризма)."
+      },
+      {
+        n: "107",
+        q: "Основатели диалектико-материалистической философии",
+        opts: [
+          "Карл Маркс и Фридрих Энгельс",
+          "Платон и Аристотель",
+          "Рене Декарт и Фрэнсис Бэкон",
+          "Иммануил Кант и Георг Гегель",
+          "Артур Шопенгауэр и Фридрих Ницше"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "К. Маркс и Ф. Энгельс соединили гегелевскую диалектику с материализмом (диалектический и исторический материализм)."
+      },
+      {
+        n: "108",
+        q: "Укажите противоположный диалектике метод",
+        opts: ["метафизика", "индукция", "синтез", "анализ", "эмпиризм"],
+        ans: 0,
+        pdf: false,
+        exp: "В методологическом смысле метафизика рассматривает явления изолированно, неизменно и вне внутренних противоречий — в отличие от диалектики."
+      },
+      {
+        n: "109",
+        q: "Каково марксистское понимание сущности человека?",
+        opts: [
+          "«совокупность всех общественных отношений»",
+          "«образ и подобие Божие»",
+          "«человек-машина»",
+          "«существо, обречённое на одиночество»",
+          "«биологический вид, управляемый только инстинктами»"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "К. Маркс («Тезисы о Фейербахе»): сущность человека не абстрактна, она есть совокупность всех общественных отношений."
+      },
+      {
+        n: "110",
+        q: "Золотое правило нравственности «Чего не пожелаешь себе, того не делай и другим» было впервые сформулировано…",
+        opts: ["Конфуцием", "Рене Декартом", "Фридрихом Ницше", "Томасом Гоббсом", "Зигмундом Фрейдом"],
+        ans: 0,
+        pdf: false,
+        exp: "В тестах по философии Казахстана и СНГ автором первой формулировки традиционно указывают Конфуция (V в. до н. э., трактат «Лунь юй»)."
+      },
+      {
+        n: "111",
+        q: "Марксистскую философию можно характеризовать как",
+        opts: [
+          "диалектический материализм",
+          "объективный идеализм",
+          "субъективный идеализм",
+          "механический материализм",
+          "плюрализм"
+        ],
+        ans: 0,
+        pdf: true,
+        exp: "Марксизм представляет собой диалектический (и исторический) материализм."
+      },
+      {
+        n: "112",
+        q: "Работа «Капитал» написана",
+        opts: ["Карлом Марксом", "Адамом Смитом", "Максом Вебером", "Фридрихом Энгельсом", "Георгом Гегелем"],
+        ans: 0,
+        pdf: false,
+        exp: "Главный труд К. Маркса по политической экономии и критике капитализма (первый том — 1867 г.)."
+      },
+      {
+        n: "113",
+        q: "Автор работы «Новый органон»",
+        opts: ["Фрэнсис Бэкон", "Аристотель", "Рене Декарт", "Джон Локк", "Томас Гоббс"],
+        ans: 0,
+        pdf: false,
+        exp: "Ф. Бэкон написал «Новый органон» (1620) в противопоставление аристотелевскому «Органону», развивая индуктивный метод науки."
+      },
+      {
+        n: "114",
+        q: "Направление философии, согласно которому основой мира является саморазвивающаяся духовная субстанция",
+        opts: ["объективный идеализм", "субъективный идеализм", "материализм", "агностицизм", "позитивизм"],
+        ans: 0,
+        pdf: false,
+        exp: "Классический пример — система Г. В. Ф. Гегеля (Мировой дух / Абсолютная идея)."
+      },
+      {
+        n: "115",
+        q: "В мифологии раскрывается",
+        opts: ["рациональное познание", "сомнение", "свободомыслие", "интуитивное познание", "образное мышление"],
+        ans: 4,
+        pdf: true,
+        exp: "Мифология — древний тип мировоззрения, основанный на эмоционально-образном мышлении и вере в вымысел."
+      },
+      {
+        n: "116",
+        q: "Понятия «бытие» и «небытие» ввел в философию",
+        opts: ["Парменид", "Фалес", "Анаксимен", "Сократ", "Аристотель"],
+        ans: 0,
+        pdf: false,
+        exp: "Парменид Элейский (глава элейской школы) впервые противопоставил бытие и небытие как философские категории."
+      },
+      {
+        n: "117",
+        q: "Кому принадлежали слова: «… поступай так, чтобы использовать человека для себя так же, как и для другого, всегда как цель и никогда лишь как средство»?",
+        opts: ["Иммануилу Канту", "Никколо Макиавелли", "Фридриху Ницше", "Иеремии Бентаму", "Томасу Гоббсу"],
+        ans: 0,
+        pdf: false,
+        exp: "Вторая (практическая) формулировка категорического императива И. Канта — принцип уважения к человеческому достоинству."
+      },
+      {
+        n: "118",
+        q: "Управление обществом в конфуцианстве сравнивается с отношениями:",
+        opts: [
+          "в семье (отца и детей, старших и младших)",
+          "хозяина и раба на плантации",
+          "двух враждующих армий",
+          "купца и покупателя на рынке",
+          "механизма и инженера"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Государство в конфуцианстве понимается как большая патриархальная семья: правитель подобен отцу, а народ — детям."
+      },
+      {
+        n: "119",
+        q: "Термин «патристика» означает",
+        opts: [
+          "учение «отцов церкви» (II–VIII вв.)",
+          "школьную средневековую философию",
+          "учение о переселении душ",
+          "античную философию природы",
+          "теорию общественного договора"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "От лат. pater — отец. Крупнейший представитель патристики — Аврелий Августин (Блаженный)."
+      },
+      {
+        n: "120",
+        q: "Креационизм объясняет возникновение жизни",
+        opts: [
+          "сотворением мира и жизни Богом (Творцом)",
+          "случайным химическим синтезом в океане",
+          "заносом спор из космоса (панспермия)",
+          "самозарождением из неживого вещества",
+          "эволюцией посредством естественного отбора"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Креационизм — религиозно-философская концепция о сотворении мира и человека Высшим Творцом."
+      },
+      {
+        n: "121",
+        q: "Платон ввел в философию понятие",
+        opts: ["материя", "наука", "эйдос", "культура", "философия"],
+        ans: 2,
+        pdf: true,
+        exp: "Эйдос (идея) — вечный, неизменный идеальный прообраз вещей в философии Платона."
+      },
+      {
+        n: "122",
+        q: "Искусство, мораль, религия, политика — это",
+        opts: [
+          "формы массового сознания",
+          "формы общественного сознания",
+          "формы повседневного сознания",
+          "формы практического сознания",
+          "формы духовного опыта"
+        ],
+        ans: 1,
+        pdf: true,
+        exp: "К классическим формам общественного сознания относятся политика, право, мораль, религия, искусство, наука и философия."
+      },
+      {
+        n: "123",
+        q: "По Ф. Бэкону, эмпирия — это",
+        opts: [
+          "опыт, чувственное познание (наблюдение и эксперимент)",
+          "чистое логическое умозаключение",
+          "врождённые идеи разума",
+          "религиозное откровение",
+          "интуитивное прозрение"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Ф. Бэкон утверждал, что истинное знание должно вырастать из опыта (эмпирии), наблюдения и эксперимента."
+      },
+      {
+        n: "124",
+        q: "Он искал землю обетованную — Жер Уюк",
+        opts: ["Асан Кайгы", "Аль-Фараби", "Абай Кунанбаев", "Чокан Валиханов", "Ибрай Алтынсарин"],
+        ans: 0,
+        pdf: false,
+        exp: "Асан Кайгы (XV в.) — казахский мыслитель, акын и философ, странствовавший в поисках идеальной земли «Жер-Уюк» для своего народа."
+      },
+      {
+        n: "125",
+        q: "Родоначальник немецкой классической философии",
+        opts: ["Иммануил Кант", "Георг Гегель", "Иоганн Фихте", "Фридрих Шеллинг", "Людвиг Фейербах"],
+        ans: 0,
+        pdf: false,
+        exp: "И. Кант открыл эпоху немецкой классической философии (затем Фихте, Шеллинг, Гегель, Фейербах)."
+      },
+      {
+        n: "126",
+        q: "Выберите концепцию пространства и времени, являющейся сейчас общепринятой, исходя из достижений науки:",
+        opts: [
+          "реляционная концепция",
+          "субстанциальная концепция",
+          "теологическая концепция",
+          "мифологическая концепция",
+          "субъективно-идеалистическая концепция"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Реляционная концепция (подтверждённая теорией относительности А. Эйнштейна): пространство и время не существуют сами по себе отдельно от материи, а являются формой взаимодействия и движения материальных объектов."
+      },
+      {
+        n: "127",
+        q: "Кто написал работу «Закат Европы»?",
+        opts: ["Освальд Шпенглер", "Арнольд Тойнби", "Карл Ясперс", "Фридрих Ницше", "Макс Вебер"],
+        ans: 0,
+        pdf: false,
+        exp: "Немецкий философ О. Шпенглер (1918–1922) развил концепцию локальных культур и их циклического упадка."
+      },
+      {
+        n: "128",
+        q: "Адам бол! (Будь Человеком!) — нравственный императив философии",
+        opts: ["Абая Кунанбаева", "Чокана Валиханова", "Аль-Фараби", "Ходжи Ахмеда Ясави", "Юсуфа Баласагуна"],
+        ans: 0,
+        pdf: false,
+        exp: "Знаменитый этический призыв великого казахского поэта и мыслителя Абая Кунанбаева («Слова назидания»)."
+      },
+      {
+        n: "129",
+        q: "Этих философов называли «энциклопедисты»",
+        opts: [
+          "французские просветители XVIII в. (Дидро, Д'Аламбер, Вольтер, Руссо и др.)",
+          "античные стоики",
+          "средневековые схоласты",
+          "немецкие романтики",
+          "представители Милетской школы"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Они участвовали в создании знаменитой французской «Энциклопедии, или Толкового словаря наук, искусств и ремёсел» под редакцией Д. Дидро и Ж. Д'Аламбера."
+      },
+      {
+        n: "130",
+        q: "Для древневосточного мировоззрения характерна",
+        opts: [
+          "патриархальность",
+          "открытость знаний",
+          "мистицизм",
+          "критическое отношение к священным текстам",
+          "сосредоточенность на глобальных проблемах"
+        ],
+        ans: 2,
+        pdf: true,
+        exp: "Для древневосточного мировоззрения прежде всего характерен мистицизм (интуитивное, религиозно-философское постижение космоса и Абсолюта). Примечание: социальная структура древневосточных обществ также была патриархальной, поэтому в некоторых версиях теста встречается и вариант «патриархальность»."
+      },
+      {
+        n: "131",
+        q: "Основные темы философских размышлений Конфуция",
+        opts: [
+          "счастье, абсурд",
+          "религиозные вопросы",
+          "наука, будущее",
+          "жизнь, смерть, бессмертие",
+          "человек, семья, государство"
+        ],
+        ans: 4,
+        pdf: true,
+        exp: "Конфуцианство сосредоточено на практической этике, воспитании благородного мужа, семейных устоях и справедливом управлении государством."
+      },
+      {
+        n: "132",
+        q: "Что не относится к фундаментальным характеристикам человека",
+        opts: ["эмоции", "сознание", "свобода", "смысл жизни", "разум"],
+        ans: 0,
+        pdf: true,
+        exp: "Сознание, разум, свобода и поиск смысла жизни отличают человека как духовно-социальное существо; эмоции (как психические реакции) свойственны и животным."
+      },
+      {
+        n: "133",
+        q: "Основоположник философской антропологии в западной философии",
+        opts: ["Макс Шелер", "Зигмунд Фрейд", "Карл Маркс", "Огюст Конт", "Фрэнсис Бэкон"],
+        ans: 0,
+        pdf: false,
+        exp: "Немецкий философ М. Шелер («Положение человека в космосе», 1928) считается основоположником философской антропологии XX века."
+      },
+      {
+        n: "134",
+        q: "Эти философы были одновременно и крупными учеными",
+        opts: [
+          "Конфуций, Платон",
+          "Камю, Сартр",
+          "Ницше, Гегель",
+          "Эпикур, Гераклит",
+          "Декарт, Лейбниц"
+        ],
+        ans: 4,
+        pdf: true,
+        exp: "Р. Декарт — выдающийся математик (аналитическая геометрия, система координат), Г. Лейбниц — математик (дифференциальное и интегральное исчисление), физик и изобретатель."
+      },
+      {
+        n: "135",
+        q: "Безликость и подчиненность всеобщему — таков был подход к человеку в какой философии",
+        opts: ["древневосточной", "античной", "экзистенциализме", "эпохи Возрождения", "немецкой классической"],
+        ans: 0,
+        pdf: false,
+        exp: "В философии Древнего Востока (Индии, Китая) отдельная личность растворяется в космосе, природе, роде, касте или государственном целом."
+      },
+      {
+        n: "136",
+        q: "Сколько основных направлений существует в исламе?",
+        opts: ["2 (суннизм и шиизм)", "4", "5", "7", "1"],
+        ans: 0,
+        pdf: false,
+        exp: "В исламе два главных направления — суннизм и шиизм (иногда также выделяют третье — хариджизм, а суфизм относят к мистическому течению)."
+      },
+      {
+        n: "137",
+        q: "Обряды, связанные с верой в сверхъестественную способность человека воздействовать на людей",
+        opts: ["магия", "тотемизм", "фетишизм", "анимизм", "аскетизм"],
+        ans: 0,
+        pdf: false,
+        exp: "Магия (колдовство) — обряды, основанные на вере в способность человека сверхъестественным путём влиять на людей, природу и события."
+      },
+      {
+        n: "138",
+        q: "Этому философу принадлежит понятие «война всех против всех»",
+        opts: ["Томас Гоббс", "Жан-Жак Руссо", "Джон Локк", "Никколо Макиавелли", "Иммануил Кант"],
+        ans: 0,
+        pdf: false,
+        exp: "Т. Гоббс («Левиафан»): так он описал естественное состояние человечества до заключения общественного договора и создания государства."
+      },
+      {
+        n: "139",
+        q: "Теология — это:",
+        opts: [
+          "богословие (учение о Боге)",
+          "учение о познании",
+          "наука о прекрасном",
+          "учение о развитии общества",
+          "исследование происхождения слов"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "От греч. theos — бог и logos — учение. Систематизация и обоснование религиозных догматов."
+      },
+      {
+        n: "140",
+        q: "Кааба — это:",
+        opts: [
+          "главная святыня ислама (кубическое сооружение в Мекке)",
+          "священное писание мусульман",
+          "правовой кодекс шариата",
+          "название паломничества в Мекку",
+          "религиозный пост в месяц Рамадан"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Кааба находится в центре мечети аль-Харам в Мекке; именно к ней обращаются мусульмане во время молитвы (кибла)."
+      },
+      {
+        n: "141",
+        q: "Что не входит в структуру религии?",
+        opts: [
+          "религиозные отношения",
+          "религиозное сознание",
+          "религиозный культ",
+          "религиозная организация",
+          "религиозная политика"
+        ],
+        ans: 4,
+        pdf: true,
+        exp: "Классическая структура религии включает: религиозное сознание, религиозные отношения, религиозную деятельность (культ) и религиозные организации."
+      },
+      {
+        n: "142",
+        q: "Действия, категорически запрещаемые в исламе",
+        opts: ["харам", "халяль", "сунна", "закят", "иджма"],
+        ans: 0,
+        pdf: false,
+        exp: "Харам — строго запрещённые и греховные деяния в исламе; противоположность — халяль (дозволенное)."
+      },
+      {
+        n: "143",
+        q: "Основатель «Римского клуба», целью которого было исследование глобальных проблем",
+        opts: ["Аурелио Печчеи", "Дэниел Белл", "Олвин Тоффлер", "Карл Ясперс", "Арнольд Тойнби"],
+        ans: 0,
+        pdf: false,
+        exp: "Итальянский экономист и промышленник Аурелио Печчеи основал Римский клуб в 1968 году."
+      },
+      {
+        n: "144",
+        q: "Понятие «культура» в широком смысле слова — это",
+        opts: [
+          "вся совокупность материальных и духовных ценностей, созданных человечеством",
+          "только искусство, театр и литература",
+          "правила этикета за столом",
+          "биологические инстинкты человека",
+          "система государственных налогов"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "В широком (философском) смысле культура — это всё, что создано человеком в отличие от дикой природы («вторая природа»)."
+      },
+      {
+        n: "145",
+        q: "Наиболее распространенное направление в современном исламе?",
+        opts: ["суннизм", "шиизм", "хариджизм", "исмаилизм", "ахмадия"],
+        ans: 0,
+        pdf: false,
+        exp: "Суннизм объединяет около 85–90% всех мусульман мира."
+      },
+      {
+        n: "146",
+        q: "Мусульманское право, свод религиозных и правовых норм, составленный на основе Корана и Сунны?",
+        opts: ["шариат", "хадис", "намаз", "хиджра", "калам"],
+        ans: 0,
+        pdf: false,
+        exp: "Шариат — комплекс предписаний, определяющих религиозную, нравственную и правовую жизнь мусульманина (мусульманское правоведение — фикх)."
+      },
+      {
+        n: "147",
+        q: "Культуре не присуща эта функция",
+        opts: ["регулятивная", "познавательная", "технологическая", "ценностная", "коммуникативная"],
+        ans: 2,
+        pdf: true,
+        exp: "К классическим функциям культуры относятся регулятивная, познавательная, ценностная (аксиологическая), коммуникативная, воспитательная. «Технологическая» — лишняя."
+      },
+      {
+        n: "148",
+        q: "Одна из основных функций религии в обществе",
+        opts: ["конструктивная", "онтологическая", "теоретическая", "структурированная", "регулирующая"],
+        ans: 4,
+        pdf: true,
+        exp: "Регулирующая (регулятивная) функция — одна из базовых функций религии (наряду с мировоззренческой, компенсаторной и интегрирующей)."
+      },
+      {
+        n: "149",
+        q: "Концепция «четырех благородных истин» принадлежит",
+        opts: ["буддизму", "индуизму", "конфуцианству", "даосизму", "джайнизму"],
+        ans: 0,
+        pdf: false,
+        exp: "Основа учения Будды (Сиддхартхи Гаутамы): жизнь есть страдание; у страдания есть причина; страдание можно прекратить; есть путь прекращения страданий (Восьмеричный путь)."
+      },
+      {
+        n: "150",
+        q: "Сколько направлений в христианстве?",
+        opts: ["3 (православие, католицизм, протестантизм)", "2", "4", "5", "6"],
+        ans: 0,
+        pdf: false,
+        exp: "Три главных направления (конфессии) христианства: православие, католицизм и протестантизм."
+      },
+      {
+        n: "151",
+        q: "Монотеистичной является следующая религия:",
+        opts: [
+          "ислам, христианство, иудаизм",
+          "древнегреческий политеизм",
+          "славянское язычество",
+          "анимизм и фетишизм",
+          "синтоизм"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "Монотеизм — вера в единого Бога (единобожие). Три классические авраамические монотеистические религии: иудаизм, христианство, ислам."
+      },
+      {
+        n: "152",
+        q: "Реинкарнация — это",
+        opts: [
+          "переселение души (повторное рождение в новом теле)",
+          "вечный покой после смерти",
+          "отпущение грехов",
+          "учение о единстве Бога",
+          "паломничество к святыне"
+        ],
+        ans: 0,
+        pdf: false,
+        exp: "От лат. reincarnatio — «повторное воплощение». Центральное понятие ряда восточных учений (индуизм, буддизм, джайнизм)."
+      },
+      {
+        n: "153",
+        q: "Признание права за иными религиями на существование",
+        opts: ["веротерпимость (религиозная толерантность)", "фанатизм", "атеизм", "фундаментализм", "аскетизм"],
+        ans: 0,
+        pdf: false,
+        exp: "Веротерпимость (толерантность) — уважение свободы совести и признание права других людей исповедовать иную религию или не исповедовать никакой."
+      },
+      {
+        n: "154",
+        q: "Автор «теории общественного договора»",
+        opts: ["Жан-Жак Руссо", "Карл Маркс", "Аристотель", "Георг Гегель", "Иммануил Кант"],
+        ans: 0,
+        pdf: false,
+        exp: "Трактат «Об общественном договоре» написал Ж.-Ж. Руссо (также идеи общественного договора разрабатывали Т. Гоббс и Дж. Локк)."
+      }
+    ];
+
+    const LETTERS = ["a", "b", "c", "d", "e"];
+
+    // =========================================================================
+    // STATE & STORAGE
+    // =========================================================================
+    const STORE_KEY = "phil_quiz_state_v1";
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            theme: parsed.theme || "light",
+            starred: Array.isArray(parsed.starred) ? parsed.starred : [],
+            attempts: Number(parsed.attempts) || 0,
+            bestPct: typeof parsed.bestPct === "number" ? parsed.bestPct : null
+          };
+        }
+      } catch (_) {}
+      return { theme: "light", starred: [], attempts: 0, bestPct: null };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    // Apply theme
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", appState.theme);
+      const isDark = appState.theme === "dark";
+      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = isDark ? "Светлая" : "Тёмная";
+    }
+    applyTheme();
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      appState.theme = appState.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    // Star helpers
+    function isStarred(n) {
+      return appState.starred.includes(n);
+    }
+    function toggleStar(n) {
+      if (isStarred(n)) {
+        appState.starred = appState.starred.filter((x) => x !== n);
+        showToast("Убрано из избранного");
+      } else {
+        appState.starred.push(n);
+        showToast("Добавлено в избранное ⭐");
+      }
+      saveState();
+      updateStarredUI();
+    }
+    function updateStarredUI() {
+      document.getElementById("statStarred").textContent = appState.starred.length;
+      document.querySelectorAll('[data-filter="starred"]').forEach((btn) => {
+        btn.textContent = `⭐ Избранные (${appState.starred.length})`;
+      });
+      document.querySelectorAll('[data-src="starred"]').forEach((btn) => {
+        btn.textContent = `⭐ Избранные (${appState.starred.length})`;
+      });
+    }
+
+    // =========================================================================
+    // NORMALIZATION & SMART FRAGMENT SEARCH
+    // =========================================================================
+    function norm(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[«»„“"'`.,:;!?()—–\-…\/\\]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Highlight query tokens safely inside text
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      const qRaw = String(query || "").trim();
+      if (!qRaw) return safe;
+
+      const words = qRaw
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .split(/[\s«»„“"'`.,:;!?()—–\-…]+/)
+        .filter((w) => w.length >= 2);
+
+      // Unique longer words first
+      const unique = [...new Set(words)].sort((a, b) => b.length - a.length);
+      if (!unique.length) return safe;
+
+      // Match allowing е/ё equivalence
+      const pattern = unique
+        .map((w) =>
+          w
+            .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+            .replace(/е/g, "[её]")
+        )
+        .join("|");
+
+      try {
+        const re = new RegExp(`(${pattern})`, "gi");
+        return safe.replace(re, "<mark>$1</mark>");
+      } catch (_) {
+        return safe;
+      }
+    }
+
+    // Trigram similarity for fuzzy fallback
+    function trigrams(s) {
+      const pad = `  ${s} `;
+      const set = new Set();
+      for (let i = 0; i <= pad.length - 3; i++) {
+        set.add(pad.slice(i, i + 3));
+      }
+      return set;
+    }
+
+    function fuzzyScore(qNorm, textNorm) {
+      if (!qNorm || qNorm.length < 3) return 0;
+      const qt = trigrams(qNorm);
+      const tt = trigrams(textNorm);
+      let hit = 0;
+      qt.forEach((g) => {
+        if (tt.has(g)) hit++;
+      });
+      return hit / qt.size;
+    }
+
+    const INDEX = QUESTIONS.map((item) => {
+      const qNorm = norm(item.q);
+      const ansText = item.short || item.opts[item.ans];
+      const ansNorm = norm(ansText);
+      const optNorm = norm(item.opts.join(" "));
+      const expNorm = norm(item.exp);
+      return {
+        item,
+        qNorm,
+        ansNorm,
+        optNorm,
+        expNorm,
+        allNorm: `${qNorm} ${ansNorm} ${optNorm} ${expNorm}`,
+        numNorm: String(item.n).toLowerCase()
+      };
+    });
+
+    function filterByType(list, filter) {
+      if (filter === "mcq") return list.filter((x) => x.pdf);
+      if (filter === "open") return list.filter((x) => !x.pdf);
+      if (filter === "starred") return list.filter((x) => isStarred(x.n));
+      return list;
+    }
+
+    function searchQuestions(rawQuery, filter) {
+      const q = norm(rawQuery);
+      const basePool = INDEX.filter((entry) => {
+        if (filter === "mcq") return entry.item.pdf;
+        if (filter === "open") return !entry.item.pdf;
+        if (filter === "starred") return isStarred(entry.item.n);
+        return true;
+      });
+
+      if (!q) return basePool.map((e) => e.item);
+
+      const tokens = q.split(" ").filter(Boolean);
+      const scored = [];
+
+      for (const e of basePool) {
+        let score = 0;
+
+        // Exact number search e.g. "42" or "#42"
+        const numQuery = rawQuery.trim().replace(/^#/, "").toLowerCase();
+        if (numQuery && e.numNorm === numQuery) score += 200;
+
+        // Exact phrase in question
+        if (e.qNorm.includes(q)) score += 120;
+        // Exact phrase in answer
+        if (e.ansNorm.includes(q)) score += 80;
+        // Exact phrase in options or explanation
+        if (e.optNorm.includes(q)) score += 45;
+        if (e.expNorm.includes(q)) score += 25;
+
+        // All tokens present anywhere
+        let qHits = 0;
+        let allHits = 0;
+        for (const t of tokens) {
+          if (e.qNorm.includes(t)) {
+            qHits++;
+            allHits++;
+          } else if (e.allNorm.includes(t)) {
+            allHits++;
+          }
+        }
+        if (allHits === tokens.length) {
+          score += 50 + qHits * 15;
+        } else if (allHits > 0 && tokens.length >= 2) {
+          score += (allHits / tokens.length) * 35 + qHits * 6;
+        }
+
+        // Prefix/fuzzy fallback if still 0
+        if (score === 0) {
+          const fs = Math.max(fuzzyScore(q, e.qNorm), fuzzyScore(q, e.ansNorm) * 0.85);
+          if (fs >= 0.42) {
+            score = fs * 30;
+          }
+        }
+
+        if (score > 0) {
+          scored.push({ item: e.item, score });
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+      return scored.map((s) => s.item);
+    }
+
+    // =========================================================================
+    // CARD RENDERER
+    // =========================================================================
+    function renderQuestionCard(item, query = "") {
+      const answerText = item.short || item.opts[item.ans];
+      const starred = isStarred(item.n);
+      const badgeHtml = item.pdf
+        ? `<span class="badge badge-pdf">PDF a–e</span>`
+        : `<span class="badge badge-open">Открытый</span>`;
+
+      const ansPrefix = item.pdf ? `${LETTERS[item.ans]}) ` : "";
+
+      let optsHtml = "";
+      if (item.pdf) {
+        optsHtml = `<div class="options-mini">` +
+          item.opts
+            .map(
+              (o, i) =>
+                `<div class="opt-mini ${i === item.ans ? "correct" : ""}">
+                  <span class="opt-letter">${LETTERS[i]})</span>
+                  <span>${highlightText(o, query)}</span>
+                </div>`
+            )
+            .join("") +
+          `</div>`;
+      }
+
+      return `
+        <article class="q-card" data-n="${escapeHtml(item.n)}">
+          <div class="q-card-top">
+            <div class="badges">
+              <span class="badge badge-num">№ ${escapeHtml(item.n)}</span>
+              ${badgeHtml}
+            </div>
+            <div class="q-actions">
+              <button class="mini-btn copy-btn" data-n="${escapeHtml(item.n)}" type="button" title="Скопировать ответ">📋</button>
+              <button class="mini-btn star-btn ${starred ? "starred" : ""}" data-n="${escapeHtml(item.n)}" type="button" title="В избранное">${starred ? "★" : "☆"}</button>
+            </div>
+          </div>
+          <div class="q-text">${highlightText(item.q, query)}</div>
+          <div class="answer-box">
+            <div class="answer-label">Ответ</div>
+            <div class="answer-value">${highlightText(ansPrefix + answerText, query)}</div>
+          </div>
+          ${optsHtml}
+          <div class="explain">${highlightText(item.exp, query)}</div>
+        </article>
+      `;
+    }
+
+    function bindCardActions(container) {
+      container.querySelectorAll(".star-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const n = btn.dataset.n;
+          toggleStar(n);
+          const s = isStarred(n);
+          btn.textContent = s ? "★" : "☆";
+          btn.classList.toggle("starred", s);
+          if (searchFilter === "starred" && container.id === "searchResults") renderSearch();
+          if (allFilter === "starred" && container.id === "allList") renderAllList();
+        });
+      });
+
+      container.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = QUESTIONS.find((x) => x.n === btn.dataset.n);
+          if (!item) return;
+          const ansText = (item.pdf ? `${LETTERS[item.ans]}) ` : "") + (item.short || item.opts[item.ans]);
+          const payload = `№${item.n}. ${item.q}\nОтвет: ${ansText}`;
+          try {
+            await navigator.clipboard.writeText(payload);
+            showToast("Ответ скопирован!");
+          } catch (_) {
+            showToast("Не удалось скопировать");
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // SEARCH TAB LOGIC
+    // =========================================================================
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const searchResults = document.getElementById("searchResults");
+    const searchCount = document.getElementById("searchCount");
+    let searchFilter = "all";
+
+    function renderSearch() {
+      const q = searchInput.value;
+      clearSearchBtn.style.display = q ? "flex" : "none";
+      const found = searchQuestions(q, searchFilter);
+      searchCount.textContent = `Найдено: ${found.length}`;
+
+      if (!found.length) {
+        searchResults.innerHTML = `
+          <div class="empty-state">
+            <div class="big-emoji">🤷</div>
+            <div style="font-weight:700; margin-bottom:4px;">Ничего не найдено</div>
+            <div style="font-size:0.88rem;">Попробуй ввести слово короче (например, «кант», «варн», «этик») или смени фильтр.</div>
+          </div>`;
+        return;
+      }
+
+      searchResults.innerHTML = found.map((item) => renderQuestionCard(item, q)).join("");
+      bindCardActions(searchResults);
+    }
+
+    searchInput.addEventListener("input", renderSearch);
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderSearch();
+      searchInput.focus();
+    });
+
+    document.querySelectorAll("#searchFilterPills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#searchFilterPills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        searchFilter = pill.dataset.filter;
+        renderSearch();
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        searchInput.value = chip.dataset.q;
+        renderSearch();
+        searchInput.focus();
+      });
+    });
+
+    // Global shortcut "/" or Ctrl+K to jump to search
+    document.addEventListener("keydown", (e) => {
+      const activeQuizVisible = document.getElementById("quizRun").style.display !== "none" &&
+        document.getElementById("tab-quiz").classList.contains("active");
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        switchTab("search");
+        searchInput.focus();
+        searchInput.select();
+        return;
+      }
+
+      if (e.key === "/" && document.activeElement !== searchInput && !activeQuizVisible) {
+        e.preventDefault();
+        switchTab("search");
+        searchInput.focus();
+        return;
+      }
+
+      // Keyboard shortcuts inside active quiz
+      if (activeQuizVisible) {
+        const keyNum = parseInt(e.key, 10);
+        if (keyNum >= 1 && keyNum <= 5 && !quiz.answered) {
+          const btns = document.querySelectorAll("#quizOptions .quiz-opt");
+          if (btns[keyNum - 1]) btns[keyNum - 1].click();
+        } else if ((e.key === "Enter" || e.key === "ArrowRight") && quiz.answered) {
+          e.preventDefault();
+          nextQuizQuestion();
+        }
+      }
+    });
+
+    // =========================================================================
+    // TABS
+    // =========================================================================
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${name}`));
+      if (name === "all") renderAllList();
+      if (name === "cards") renderFlashcard();
+      if (name === "quiz") refreshQuizStats();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // QUIZ LOGIC (10 to 50 questions)
+    // =========================================================================
+    const slider = document.getElementById("quizCountSlider");
+    const countVal = document.getElementById("quizCountVal");
+    let quizSource = "all";
+    let quiz = {
+      items: [],
+      index: 0,
+      correct: 0,
+      wrong: 0,
+      answered: false,
+      mistakes: [],
+      currentOpts: [],
+      currentAnsIdx: 0,
+      shuffle: true,
+      instant: true
+    };
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function refreshQuizStats() {
+      document.getElementById("statAttempts").textContent = appState.attempts;
+      document.getElementById("statBest").textContent = appState.bestPct !== null ? `${appState.bestPct}%` : "—";
+      updateStarredUI();
+      syncQuizCountBounds();
+    }
+
+    function getSourcePool(src) {
+      return filterByType(QUESTIONS, src);
+    }
+
+    function syncQuizCountBounds() {
+      const poolLen = getSourcePool(quizSource).length;
+      const hint = document.getElementById("quizSourceHint");
+      const maxAllowed = Math.min(50, poolLen);
+
+      if (quizSource === "mcq") {
+        hint.textContent = "Только 47 оригинальных вопросов с вариантами a–e из PDF (максимум в квизе — 47).";
+      } else if (quizSource === "open") {
+        hint.textContent = "Только 108 открытых вопросов из PDF с подобранными вариантами ответа для тренировки.";
+      } else if (quizSource === "starred") {
+        hint.textContent = poolLen
+          ? `В избранном сейчас ${poolLen} вопр. Можно выбрать до ${maxAllowed} шт.`
+          : "Пока нет избранных вопросов — отмечай звёздочкой ⭐ в поисковике или квизе.";
+      } else {
+        hint.textContent = "Для открытых вопросов из PDF автоматически подобраны правдоподобные варианты ответа, чтобы можно было тренировать все 155 тем.";
+      }
+
+      document.querySelectorAll("#quizPresets .preset-btn").forEach((b) => {
+        const n = Number(b.dataset.n);
+        b.disabled = n > poolLen;
+      });
+
+      let val = Number(slider.value);
+      if (poolLen === 0) {
+        slider.min = 10;
+        slider.max = 50;
+      } else if (poolLen < 10) {
+        slider.min = poolLen;
+        slider.max = poolLen;
+        val = poolLen;
+      } else {
+        slider.min = 10;
+        slider.max = maxAllowed;
+        if (val > maxAllowed) val = maxAllowed;
+        if (val < 10) val = 10;
+      }
+      slider.value = val;
+      countVal.textContent = val;
+      syncPresetActive(val);
+    }
+
+    function syncPresetActive(val) {
+      document.querySelectorAll("#quizPresets .preset-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.n) === Number(val) && !b.disabled);
+      });
+    }
+
+    slider.addEventListener("input", () => {
+      countVal.textContent = slider.value;
+      syncPresetActive(slider.value);
+    });
+
+    document.querySelectorAll("#quizPresets .preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        slider.value = btn.dataset.n;
+        countVal.textContent = btn.dataset.n;
+        syncPresetActive(btn.dataset.n);
+      });
+    });
+
+    document.querySelectorAll("#quizSourcePills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#quizSourcePills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        quizSource = pill.dataset.src;
+        syncQuizCountBounds();
+      });
+    });
+
+    function startQuizWithPool(pool, count) {
+      if (!pool.length) {
+        showToast("Нет вопросов для выбранного фильтра!");
+        return;
+      }
+      const chosen = shuffleArr(pool).slice(0, Math.min(count, pool.length));
+      quiz = {
+        items: chosen,
+        index: 0,
+        correct: 0,
+        wrong: 0,
+        answered: false,
+        mistakes: [],
+        currentOpts: [],
+        currentAnsIdx: 0,
+        shuffle: document.getElementById("optShuffle").checked,
+        instant: document.getElementById("optInstant").checked
+      };
+      document.getElementById("quizSetup").style.display = "none";
+      document.getElementById("quizResult").style.display = "none";
+      document.getElementById("quizRun").style.display = "block";
+      renderQuizQuestion();
+    }
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => {
+      const pool = getSourcePool(quizSource);
+      const count = Number(slider.value);
+      startQuizWithPool(pool, count);
+    });
+
+    function renderQuizQuestion() {
+      const item = quiz.items[quiz.index];
+      const total = quiz.items.length;
+      quiz.answered = false;
+
+      document.getElementById("quizProgressLabel").textContent = `Вопрос ${quiz.index + 1} из ${total}`;
+      document.getElementById("quizProgressBar").style.width = `${(quiz.index / total) * 100}%`;
+      document.getElementById("hudCorrect").textContent = quiz.correct;
+      document.getElementById("hudWrong").textContent = quiz.wrong;
+
+      document.getElementById("quizBadges").innerHTML = `
+        <span class="badge badge-num">№ ${escapeHtml(item.n)}</span>
+        ${item.pdf ? `<span class="badge badge-pdf">PDF a–e</span>` : `<span class="badge badge-open">Открытый</span>`}
+      `;
+
+      const qStar = document.getElementById("quizStarBtn");
+      qStar.textContent = isStarred(item.n) ? "★" : "☆";
+      qStar.classList.toggle("starred", isStarred(item.n));
+
+      document.getElementById("quizQuestionText").textContent = item.q;
+
+      // Build options
+      const tagged = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      // Keep "все перечисленные" option stable if desired, else shuffle when enabled
+      const finalOpts = quiz.shuffle ? shuffleArr(tagged) : tagged;
+      quiz.currentOpts = finalOpts;
+      quiz.currentAnsIdx = finalOpts.findIndex((o) => o.isCorrect);
+
+      const optWrap = document.getElementById("quizOptions");
+      optWrap.innerHTML = finalOpts
+        .map(
+          (opt, i) => `
+          <button class="quiz-opt" data-idx="${i}" type="button">
+            <span class="key-hint">${i + 1}</span>
+            <span>${escapeHtml(opt.text)}</span>
+          </button>`
+        )
+        .join("");
+
+      optWrap.querySelectorAll(".quiz-opt").forEach((btn) => {
+        btn.addEventListener("click", () => handleQuizAnswer(Number(btn.dataset.idx)));
+      });
+
+      const fb = document.getElementById("quizFeedback");
+      fb.className = "quiz-feedback";
+      document.getElementById("quizNextBtn").style.display = "none";
+      document.getElementById("quizNextBtn").textContent =
+        quiz.index === total - 1 ? "Показать результат →" : "Следующий вопрос →";
+    }
+
+    function handleQuizAnswer(pickedIdx) {
+      if (quiz.answered) return;
+      quiz.answered = true;
+
+      const item = quiz.items[quiz.index];
+      const isOk = pickedIdx === quiz.currentAnsIdx;
+      const pickedText = quiz.currentOpts[pickedIdx].text;
+      const rightText = quiz.currentOpts[quiz.currentAnsIdx].text;
+
+      if (isOk) {
+        quiz.correct++;
+      } else {
+        quiz.wrong++;
+        quiz.mistakes.push({ item, pickedText, rightText });
+      }
+
+      document.getElementById("hudCorrect").textContent = quiz.correct;
+      document.getElementById("hudWrong").textContent = quiz.wrong;
+
+      const buttons = document.querySelectorAll("#quizOptions .quiz-opt");
+      buttons.forEach((b) => (b.disabled = true));
+
+      if (quiz.instant) {
+        buttons[pickedIdx].classList.add(isOk ? "correct" : "wrong");
+        if (!isOk) buttons[quiz.currentAnsIdx].classList.add("correct");
+
+        const fb = document.getElementById("quizFeedback");
+        fb.className = `quiz-feedback show ${isOk ? "ok" : "bad"}`;
+        document.getElementById("quizFeedbackTitle").textContent = isOk
+          ? "✅ Верно!"
+          : `❌ Неверно. Правильный ответ: ${rightText}`;
+        document.getElementById("quizFeedbackText").textContent = item.exp;
+        document.getElementById("quizNextBtn").style.display = "inline-flex";
+      } else {
+        buttons[pickedIdx].style.borderColor = "var(--primary)";
+        setTimeout(() => nextQuizQuestion(), 220);
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (quiz.index < quiz.items.length - 1) {
+        quiz.index++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      const answeredCount = quiz.correct + quiz.wrong;
+      const total = answeredCount || 1;
+      const pct = Math.round((quiz.correct / total) * 100);
+
+      if (answeredCount > 0) {
+        appState.attempts++;
+        if (appState.bestPct === null || pct > appState.bestPct) {
+          appState.bestPct = pct;
+        }
+        saveState();
+      }
+
+      document.getElementById("quizRun").style.display = "none";
+      document.getElementById("quizResult").style.display = "block";
+      document.getElementById("resultRing").style.setProperty("--pct", pct);
+      document.getElementById("resultPct").textContent = `${pct}%`;
+      document.getElementById("resultFrac").textContent = `${quiz.correct} / ${answeredCount}`;
+
+      let grade = "Нужно ещё поучить";
+      if (pct >= 90) grade = "Отлично! Экзамен твой 🏆";
+      else if (pct >= 75) grade = "Хорошо! Почти идеально 👍";
+      else if (pct >= 55) grade = "Неплохо, но лучше повторить ошибки";
+      document.getElementById("resultGrade").textContent = grade;
+      document.getElementById("resultSub").textContent =
+        `Верно: ${quiz.correct} • Ошибок: ${quiz.wrong}`;
+
+      const retryBtn = document.getElementById("retryWrongBtn");
+      const mSec = document.getElementById("mistakesSection");
+      const mList = document.getElementById("mistakesList");
+
+      if (quiz.mistakes.length) {
+        retryBtn.style.display = "inline-flex";
+        retryBtn.textContent = `Повторить ошибки (${quiz.mistakes.length})`;
+        mSec.style.display = "block";
+        document.getElementById("mistakesCount").textContent = quiz.mistakes.length;
+        mList.innerHTML = quiz.mistakes
+          .map(
+            (m) => `
+            <div class="mistake-card">
+              <div class="badges" style="margin-bottom:6px;">
+                <span class="badge badge-num">№ ${escapeHtml(m.item.n)}</span>
+                ${m.item.pdf ? `<span class="badge badge-pdf">PDF a–e</span>` : `<span class="badge badge-open">Открытый</span>`}
+              </div>
+              <div style="font-weight:700; margin-bottom:6px;">${escapeHtml(m.item.q)}</div>
+              <div style="font-size:0.88rem; color:var(--danger); margin-bottom:3px;">Твой ответ: <b>${escapeHtml(m.pickedText)}</b></div>
+              <div style="font-size:0.88rem; color:var(--success); margin-bottom:6px;">Правильно: <b>${escapeHtml(m.rightText)}</b></div>
+              <div style="font-size:0.84rem; color:var(--text-muted);">${escapeHtml(m.item.exp)}</div>
+            </div>`
+          )
+          .join("");
+      } else {
+        retryBtn.style.display = "none";
+        mSec.style.display = "none";
+      }
+    }
+
+    document.getElementById("quizNextBtn").addEventListener("click", nextQuizQuestion);
+    document.getElementById("quizQuitBtn").addEventListener("click", finishQuiz);
+    document.getElementById("quizStarBtn").addEventListener("click", () => {
+      const item = quiz.items[quiz.index];
+      if (!item) return;
+      toggleStar(item.n);
+      const b = document.getElementById("quizStarBtn");
+      b.textContent = isStarred(item.n) ? "★" : "☆";
+      b.classList.toggle("starred", isStarred(item.n));
+    });
+    document.getElementById("retryWrongBtn").addEventListener("click", () => {
+      const wrongItems = quiz.mistakes.map((m) => m.item);
+      startQuizWithPool(wrongItems, wrongItems.length);
+    });
+    document.getElementById("newQuizBtn").addEventListener("click", () => {
+      document.getElementById("quizResult").style.display = "none";
+      document.getElementById("quizSetup").style.display = "block";
+      refreshQuizStats();
+    });
+
+    // =========================================================================
+    // FLASHCARDS
+    // =========================================================================
+    let fcSource = "all";
+    let fcPool = QUESTIONS.slice();
+    let fcIdx = 0;
+    let fcFlipped = false;
+
+    function rebuildFcPool(doShuffle = false) {
+      const list = filterByType(QUESTIONS, fcSource);
+      fcPool = doShuffle ? shuffleArr(list) : list;
+      fcIdx = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const card = document.getElementById("fcCard");
+      const counter = document.getElementById("fcCounter");
+      const hint = document.getElementById("fcHint");
+      const body = document.getElementById("fcBody");
+      const sub = document.getElementById("fcSub");
+      const starBtn = document.getElementById("fcStarBtn");
+
+      if (!fcPool.length) {
+        counter.textContent = "0 / 0";
+        card.classList.remove("flipped");
+        hint.textContent = "Пусто";
+        body.textContent = "В этом фильтре нет вопросов.";
+        sub.textContent = "Отметь вопросы звёздочкой ⭐ или переключи фильтр.";
+        starBtn.disabled = true;
+        return;
+      }
+
+      starBtn.disabled = false;
+      const item = fcPool[fcIdx];
+      counter.textContent = `${fcIdx + 1} / ${fcPool.length}`;
+      card.classList.toggle("flipped", fcFlipped);
+
+      if (!fcFlipped) {
+        hint.textContent = `№ ${item.n} • ${item.pdf ? "PDF a–e" : "Открытый"} — нажми, чтобы перевернуть`;
+        body.textContent = item.q;
+        sub.textContent = item.pdf ? "Подумай и нажми на карточку, чтобы проверить себя" : "";
+      } else {
+        hint.textContent = `№ ${item.n} • Ответ`;
+        body.textContent = (item.pdf ? `${LETTERS[item.ans]}) ` : "") + (item.short || item.opts[item.ans]);
+        sub.textContent = item.exp;
+      }
+
+      starBtn.textContent = isStarred(item.n) ? "★ В избранном" : "☆ В избранное";
+    }
+
+    document.getElementById("fcCard").addEventListener("click", () => {
+      if (!fcPool.length) return;
+      fcFlipped = !fcFlipped;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcNextBtn").addEventListener("click", () => {
+      if (!fcPool.length) return;
+      fcIdx = (fcIdx + 1) % fcPool.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcPrevBtn").addEventListener("click", () => {
+      if (!fcPool.length) return;
+      fcIdx = (fcIdx - 1 + fcPool.length) % fcPool.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+      rebuildFcPool(true);
+      showToast("Карточки перемешаны 🔀");
+    });
+
+    document.getElementById("fcStarBtn").addEventListener("click", () => {
+      if (!fcPool.length) return;
+      toggleStar(fcPool[fcIdx].n);
+      renderFlashcard();
+    });
+
+    document.querySelectorAll("#fcFilterPills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#fcFilterPills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        fcSource = pill.dataset.src;
+        rebuildFcPool(false);
+      });
+    });
+
+    // =========================================================================
+    // ALL QUESTIONS LIST + EXPORT
+    // =========================================================================
+    let allFilter = "all";
+    function renderAllList() {
+      const container = document.getElementById("allList");
+      const list = filterByType(QUESTIONS, allFilter);
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state"><div class="big-emoji">⭐</div><div>Пока нет избранных вопросов.</div></div>`;
+        return;
+      }
+      container.innerHTML = list.map((item) => renderQuestionCard(item, "")).join("");
+      bindCardActions(container);
+    }
+
+    document.querySelectorAll("#allFilterPills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#allFilterPills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        allFilter = pill.dataset.filter;
+        renderAllList();
+      });
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      switchTab("all");
+      setTimeout(() => window.print(), 100);
+    });
+
+    document.getElementById("exportTxtBtn").addEventListener("click", () => {
+      const lines = QUESTIONS.map((item) => {
+        const ans = (item.pdf ? `${LETTERS[item.ans]}) ` : "") + (item.short || item.opts[item.ans]);
+        return `${item.n}. ${item.q}\nОтвет: ${ans}\nПояснение: ${item.exp}\n`;
+      }).join("\n");
+
+      const blob = new Blob([`ФИЛОСОФИЯ — ВСЕ 155 ВОПРОСОВ И ОТВЕТОВ\n${"=".repeat(42)}\n\n${lines}`], {
+        type: "text/plain;charset=utf-8"
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Философия_155_ответов.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Файл TXT скачан!");
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    updateStarredUI();
+    renderSearch();
+    syncQuizCountBounds();
+    renderFlashcard();
+  </script>
+</body>
+</html>
